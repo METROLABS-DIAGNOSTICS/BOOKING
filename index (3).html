@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b8f55">
+<title>Metro Labs – Free Health Check-up Camp</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--g1:#0b8f55;--g2:#3fc983;--gd:#0a5f3d;--yl:#ffe600;--soft:#eefaf3;--line:#d3ecde;--tx:#26352d}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:Poppins,system-ui,sans-serif;background:#fff;color:var(--tx);max-width:480px;margin:0 auto;padding-bottom:150px;font-size:14px}
+button{font-family:inherit;cursor:pointer;border:0}
+.top{position:sticky;top:0;z-index:30;background:linear-gradient(105deg,#0b8f55,#22ad68 60%,#3fc983);padding:10px 14px 12px;transition:box-shadow .3s}
+.top.sc{box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.br{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px;color:#fff}
+.br div{display:flex;align-items:center;gap:8px;font-weight:800;letter-spacing:.5px}.br img{height:48px;max-width:250px;object-fit:contain;background:#fff;border-radius:8px;padding:3px 6px}.br small{display:block;font-size:9px;font-weight:500;letter-spacing:1px;opacity:.9}
+.help{background:var(--yl);color:#3d2a00;font-weight:700;font-size:12px;padding:7px 16px;border-radius:20px}
+.sr{display:flex;align-items:center;gap:8px;background:#fff;border-radius:12px;padding:0 12px;border:2px solid #b6e8cd}
+.sr input{flex:1;border:0;outline:0;padding:11px 0;font:inherit;font-size:13px;background:none}
+.tab{display:none}.tab.on{display:block;animation:fi .4s}
+@keyframes fi{from{opacity:0;transform:translateY(8px)}to{opacity:1}}
+.hero{background:linear-gradient(#d9f5e5,#fff);padding:16px 0 14px;border-radius:0 0 26px 26px}
+.sh{display:flex;align-items:center;gap:8px;margin:20px 14px 10px;font-weight:700;font-size:15px;color:var(--gd)}
+.sh:after{content:"";flex:1;height:2px;background:linear-gradient(90deg,var(--g2),transparent)}
+.sw{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 14px 8px;scrollbar-width:none}.sw::-webkit-scrollbar{display:none}
+.card{position:relative;flex:0 0 82%;scroll-snap-align:center;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:14px;box-shadow:0 3px 12px rgba(11,143,85,.1)}
+.col .card{flex:none}.col{display:flex;flex-direction:column;gap:12px;padding:4px 14px}
+.cnt{display:inline-block;background:#e1f7eb;color:var(--gd);font-size:11px;font-weight:700;padding:3px 10px;border-radius:8px}
+.tag{position:absolute;right:12px;top:12px;background:var(--yl);color:#3d2a00;font-size:10px;font-weight:800;padding:3px 9px;border-radius:8px;animation:pl 1.6s infinite}
+@keyframes pl{50%{transform:scale(1.07)}}
+.card h3{font-size:14px;margin:8px 0 2px;color:var(--gd)}
+.pr b{font-size:19px;color:var(--g1)}.pr s{font-size:12px;color:#8a948e;margin-left:8px}
+.card p{font-size:12px;color:#6b776f;margin:6px 0 10px;line-height:1.5}
+.more{color:#e08a00;font-weight:600;text-decoration:underline;cursor:pointer}
+.full{display:none;list-style:none;font-size:12px;columns:2;margin:0 0 10px;color:var(--gd)}.full.o{display:block}.full li:before{content:"✓ ";color:var(--g1);font-weight:700}
+.bk{width:100%;padding:11px;border-radius:10px;font-weight:600;font-size:14px;background:#fff;color:var(--g1);border:1.5px solid var(--g1);transition:.25s}
+.bk.on{background:var(--g1);color:#fff}
+.va{display:block;text-align:center;margin-top:8px;font-weight:600;color:var(--gd);font-size:13px}.va i{font-style:normal;display:inline-block;animation:ar 1.2s infinite}@keyframes ar{50%{transform:translateX(5px)}}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:14px 14px 0}
+.pm{background:linear-gradient(135deg,#f2fcf6,#d9f5e5);border:1.5px solid var(--line);border-radius:16px;padding:12px}.pm small{background:var(--yl);font-size:10px;font-weight:700;padding:2px 8px;border-radius:6px}
+.pm h4{margin:8px 0;font-size:14px;color:var(--gd)}.pm button{background:#fff;border:1.5px solid var(--g1);color:var(--g1);border-radius:8px;padding:5px 12px;font-size:12px;font-weight:600}
+.tl{display:flex;gap:10px;padding:0 14px;overflow-x:auto;scrollbar-width:none}
+.t{flex:1;min-width:100px;text-align:center;border:1.5px solid var(--line);border-radius:14px;padding:14px 8px;font-size:12px;font-weight:600;color:var(--gd);background:#fff}.t b{display:block;font-size:20px;color:var(--g1)}
+.cb{margin:14px 14px 6px;background:linear-gradient(120deg,#0b8f55,#3fc983);color:#fff;border-radius:18px;padding:18px;position:relative;overflow:hidden}
+.cb h2{font-size:26px;color:var(--yl)}.cb h2 small{font-size:13px;color:#fff}.cb p{font-size:12px;margin:4px 0 12px;opacity:.95}
+.btn{background:var(--yl);color:#3d2a00;font-weight:700;padding:11px 20px;border-radius:24px;font-size:13px;display:inline-block}
+.wy{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 14px}.wy div{background:var(--soft);border-radius:14px;padding:12px;font-size:12px;font-weight:600;color:var(--gd)}.wy span{display:block;font-size:22px;margin-bottom:2px}
+.ty{text-align:center;padding:22px 20px 10px;font-size:12px;color:#6b776f}.ty b{display:block;color:var(--g1);font-size:26px;animation:pl 1.4s infinite}
+.rv{opacity:0;transform:translateY(16px);transition:.6s}.rv.in{opacity:1;transform:none}
+.sk{display:none;padding:16px 14px;gap:12px}.ld .sk{display:flex}.ld .real{display:none}
+.sk i{flex:1;height:150px;border-radius:16px;background:linear-gradient(90deg,#edf5f0 25%,#f9fdfb 50%,#edf5f0 75%);background-size:200% 100%;animation:sh 1.1s infinite}@keyframes sh{to{background-position:-200% 0}}
+.pg{padding:16px 14px}.pg h2{font-size:18px;color:var(--gd);margin-bottom:12px}
+label{display:block;font-size:12px;font-weight:600;color:var(--gd);margin:12px 0 4px}
+input,select{width:100%;padding:12px;border:1.5px solid var(--line);border-radius:10px;font:inherit;font-size:14px;background:#fff;outline:0}input:focus,select:focus{border-color:var(--g1)}
+.row{display:flex;gap:10px}.row>*{flex:1}
+.sm{background:var(--soft);border-radius:14px;padding:12px;font-size:12px;margin-top:6px}.sm div{display:flex;justify-content:space-between;padding:3px 0}
+.sub{width:100%;margin-top:16px;padding:14px;border-radius:12px;background:linear-gradient(105deg,#0b8f55,#3fc983);color:#fff;font-weight:700;font-size:15px}
+.note{font-size:11px;color:#7a867f;margin-top:8px}
+.tk{border:2px dashed var(--g1);border-radius:18px;padding:18px;background:linear-gradient(#f2fcf6,#fff)}.tk .id{font-size:26px;font-weight:800;color:var(--g1);letter-spacing:2px}
+.tk hr{border:0;border-top:1.5px dashed var(--line);margin:12px 0}.tk .ln{display:flex;justify-content:space-between;font-size:12px;padding:3px 0;gap:10px}.tk .ln b{text-align:right}
+.ct{display:flex;gap:12px;align-items:flex-start;border:1.5px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px;color:inherit;text-decoration:none}.ct span{font-size:22px}.ct b{display:block;color:var(--gd);font-size:13px}.ct em{font-style:normal;font-size:12px;color:#5c685f}
+#bar{position:fixed;left:50%;transform:translate(-50%,120px);bottom:64px;width:calc(100% - 20px);max-width:460px;background:var(--gd);color:#fff;border-radius:16px;padding:10px 12px;display:flex;align-items:center;gap:10px;z-index:40;transition:.35s;box-shadow:0 6px 18px rgba(0,0,0,.3)}#bar.on{transform:translate(-50%,0)}
+#bar div{flex:1;font-size:12px;line-height:1.35}#bar b{font-size:14px}#bar button{background:var(--yl);color:#3d2a00;font-weight:700;padding:10px 16px;border-radius:12px;font-size:13px}
+nav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:480px;background:#fff;border-top:1px solid var(--line);display:flex;z-index:50;padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;background:none;padding:9px 0 8px;font-size:11px;color:#8a948e;display:flex;flex-direction:column;align-items:center;gap:3px;font-weight:500}nav button.on{color:var(--g1);font-weight:700}nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#sheet{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:80;display:none;align-items:flex-end;justify-content:center}#sheet.on{display:flex}
+#sheet div{background:#fff;width:100%;max-width:480px;border-radius:22px 22px 0 0;padding:20px;animation:up .3s}@keyframes up{from{transform:translateY(100%)}}
+#sheet h3{color:var(--gd);margin-bottom:12px}#sheet a{display:block;text-align:center;padding:13px;border-radius:12px;font-weight:600;text-decoration:none;margin-bottom:10px;background:var(--g1);color:#fff}#sheet a.w{background:#25d366}
+.res{padding:10px 14px}.res .card{margin-bottom:10px}
+.t{display:flex;align-items:center;justify-content:center;min-width:130px;padding:10px}.t img{max-width:100%;height:46px;object-fit:contain}
+.ah{font-size:14px;color:var(--gd);margin:22px 0 4px;padding-top:14px;border-top:2px solid var(--line)}
+.ab{position:relative;border:1.5px solid var(--line);border-radius:14px;padding:12px;margin:10px 0;background:#fbfefc}
+.ab>b{font-size:13px;color:var(--gd)}.ab .rm{position:absolute;right:10px;top:10px;background:#fdecea;color:#c0392b;font-size:11px;font-weight:600;padding:4px 10px;border-radius:8px}
+.ab label:first-of-type{margin-top:8px}
+.ck{display:flex!important;align-items:center;gap:8px;font-weight:500!important}.ck input{width:auto}
+textarea{width:100%;padding:12px;border:1.5px solid var(--line);border-radius:10px;font:inherit;font-size:13px;outline:0;resize:vertical}textarea:focus{border-color:var(--g1)}
+.ad{width:100%;margin-top:10px;padding:11px;border-radius:10px;font-weight:600;font-size:13px;background:var(--soft);color:var(--gd);border:1.5px dashed var(--g1)}
+.rg{border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;font-size:12px;line-height:1.5}.rg b{color:var(--gd)}
+#toast{position:fixed;left:50%;top:14px;transform:translate(-50%,-90px);background:var(--gd);color:#fff;padding:10px 18px;border-radius:12px;font-size:13px;font-weight:600;z-index:99;transition:.35s}#toast.on{transform:translate(-50%,0)}
+@media(min-width:700px){
+body{max-width:none;margin:0;padding-bottom:70px;font-size:15px;display:flex;flex-direction:column}
+.top{order:0;padding-left:max(20px,calc(50% - 540px));padding-right:max(20px,calc(50% - 540px))}
+.sr{max-width:620px}
+nav{order:1;position:sticky;top:var(--hh,0px);bottom:auto;left:auto;transform:none;max-width:none;border-top:0;border-bottom:1px solid var(--line);justify-content:center;gap:8px;padding:0 20px;z-index:29}
+nav button{flex:0 1 150px;flex-direction:row;justify-content:center;gap:8px;padding:13px 0;font-size:13px}
+nav button.on{box-shadow:inset 0 -3px 0 var(--g1)}
+#res,#main{order:2;width:100%;max-width:1100px;margin:0 auto}
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));overflow:visible;scroll-snap-type:none;padding:4px 20px 8px}
+.col{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}
+.res{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px;padding:16px 20px}.res .card{margin:0}.res p{grid-column:1/-1}
+.sh{margin:26px 20px 12px}
+.hero{padding:20px 0 16px}
+.g2{padding:16px 20px 0;gap:16px}
+.cb{margin:24px 20px;padding:26px 30px}.cb h2{font-size:32px}.cb p{font-size:14px;max-width:560px}
+.tl{padding:0 20px;justify-content:center;gap:16px}.t{flex:0 1 240px}.t img{height:56px}
+.wy{grid-template-columns:repeat(4,1fr);padding:0 20px;gap:14px}
+.pg{padding:24px 20px}.pg h2{font-size:20px}
+#reg .pg,#contact .pg,#admin .pg{max-width:700px;margin:0 auto}
+#cl{display:grid;grid-template-columns:1fr 1fr;gap:12px}.ct{margin:0}
+#bar{bottom:16px;max-width:560px;transform:translate(-50%,200px)}
+#sheet{align-items:center}#sheet div{max-width:420px;border-radius:22px}
+}
+body{overflow-x:hidden}.ty{overflow:hidden}
+@media(max-height:520px){.top{position:static}nav{top:0!important}#bar{bottom:8px}}
+@media(max-width:699px) and (max-height:520px){body{padding-bottom:120px}}
+</style></head><body class="ld">
+<header class="top" id="top">
+ <div class="br"><div><img src="logo.png" alt="MetroLabs" onload="document.getElementById('bt0').style.display='none'" onerror="this.style.display='none'"><span id="bt0"><span id="bn"></span><small>HEALTHCARE DIAGNOSTICS</small></span></div><button class="help" onclick="sh(1)">Help</button></div>
+ <label class="sr" style="margin:0"><span>🔍</span><input id="q" placeholder="Search tests or packages" oninput="srch(this.value)"></label>
+</header>
+<div id="res" class="res" style="display:none"></div>
+
+<main id="main">
+<section class="tab on" id="home">
+ <div class="sk"><i></i><i></i></div>
+ <div class="real">
+<div class="cb"><h2><small>FLAT</small> ₹<span class="cba"></span>/- CASHBACK</h2><p>For pre-registered customers on a minimum test amount of ₹<span class="cbm"></span>/-. Registration cost ₹0/-. Register before <span class="cbv"></span>.</p><span class="btn" onclick="go('reg')">Register Now</span></div>
+ <div class="hero"><div class="sh" style="margin-top:0"><span>Camp Health Packages <small style="font-weight:500;font-size:11px;color:#5c685f">starting @ ₹<span id="min"></span>/-</small></span></div>
+  <div class="sw" id="hp"></div><a class="va" href="#" onclick="go('tests');return false">View All Packages <i>›››</i></a></div>
+ <div class="g2 rv"><div class="pm"><small>FREE</small><h4>Free Tests<br>Pick any one</h4><button onclick="go('reg')">Register</button></div><div class="pm"><small>₹0/- Registration</small><h4>Home<br>Collection</h4><button onclick="sh(1)">Contact</button></div></div>
+ <div class="sh rv">Camp Special Offers</div><div class="sw rv" id="ho"></div>
+  <div class="sh rv">Our Partner Labs</div><div class="tl rv" id="pt"></div>
+ <div class="sh rv">Why Metro Labs</div><div class="wy rv" id="wy"></div>
+ <div class="ty rv"><b>♥</b>Thank you for trusting Metro Labs.<br>Your Health, Our Priority.<a href="#admin" onclick="admOpen();return false" style="display:block;margin-top:14px;font-size:10px;color:#b5beb8;text-decoration:none;font-weight:400">Staff login</a></div>
+ </div>
+</section>
+
+<section class="tab" id="tests"><div class="pg"><h2>Camp Packages</h2><div class="col" id="ap" style="padding:0"></div>
+ <h2 style="margin-top:22px">Individual Tests</h2><div class="col" id="at" style="padding:0"></div>
+ <h2 style="margin-top:22px">Free Tests</h2><p class="note" style="margin:-6px 0 8px">Pick any one test, free for registered customers.</p><div id="ft" style="display:flex;flex-wrap:wrap;gap:8px"></div>
+ <h2 style="margin-top:22px">Special Tests</h2><div class="g2" style="padding:0" id="sp"></div></div></section>
+
+<section class="tab" id="reg"><div class="pg"><div id="form"><h2>Register for the Camp</h2><p class="note" style="margin:-6px 0 6px">Registration cost ₹0/-. Takes less than a minute.</p>
+ <div id="rsum"></div>
+ <label>Full name</label><input id="n" autocomplete="name" placeholder="Your name">
+ <label>Mobile number (WhatsApp)</label><input id="m" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit mobile number">
+ <div class="row"><div><label>Age</label><input id="a" type="number" min="1" max="110" placeholder="Age"></div><div><label>Gender</label><select id="g"><option>Male</option><option>Female</option><option>Other</option></select></div></div>
+ <label>Your free test (pick any one)</label><select id="f"></select>
+ <label>Preferred time slot</label><select id="s"></select>
+ <button class="sub" onclick="submitReg()">Register &amp; Get My Ticket</button><p class="note" id="err" style="color:#c0392b"></p>
+ <p class="note">By registering you agree to be contacted on WhatsApp about this camp. T&amp;C apply.</p></div>
+ <div id="ticket" style="display:none"></div></div></section>
+
+<section class="tab" id="contact"><div class="pg"><h2>Camp Details &amp; Contact</h2><div id="cl"></div>
+ <p class="note">T&amp;C APPLY</p></div></section>
+<section class="tab" id="admin"><div class="pg" id="adm"></div></section>
+</main>
+<div id="toast"></div>
+
+<div id="bar"><div id="bt"></div><button onclick="go('reg')">Register ›</button></div>
+<nav id="nav"></nav>
+<div id="sheet" onclick="if(event.target==this)sh(0)"><div><h3>Need help?</h3><a id="hc" href="#">📞 Call us</a><a id="hw" class="w" href="#" target="_blank">💬 Chat on WhatsApp</a><a href="#" style="background:#eee;color:#333" onclick="sh(0);return false">Close</a></div></div>
+
+<script>
+const API="https://script.google.com/macros/s/AKfycbw8tnuP40E6tbDQVfDATXXQNTmToR_xwt1A19WzSfIccyDkoDQ_jhCjycVQewrmd6TaiQ/exec"; /* PASTE your Google Apps Script Web App URL here (see SETUP.md). Empty = preview mode: page works, nothing is saved. */
+/* ============ DEFAULT DETAILS (the admin panel overrides these for everyone once you save) ============ */
+const C={
+ name:"METRO LABS",
+ phone:"7092200140", wa:"917092200140", email:"metrolabsdiagnostics@gmail.com",
+ address:"Plot No. 68, Lydia School Rd, Krishna Nager Main Road, Near Mappedu Junction, Chennai – 600126",
+ camp:{date:"To be announced",time:"To be announced",venue:"To be announced",map:"",iso:""}, /* iso example: "2026-12-22" turns on the countdown */
+ cashback:{amount:100,minBill:201,validTill:"the camp day"},
+ slots:["Morning (7 – 10 AM)","Late morning (10 AM – 1 PM)","Afternoon (2 – 5 PM)"],
+ freeTests:["Sugar Fasting","Sugar Random","Cholesterol","Uric Acid","Calcium"],
+ packages:[
+  {id:"vital",name:"PATHCHECK CAMP VITAL",tests:48,price:399,mrp:1999,tag:"",list:["CBC","ESR","Liver Function Test (LFT)","Lipid Profile","Kidney Function Test (KFT)-1","HbA1c","TSH"]},
+  {id:"smart",name:"PATHCHECK CAMP SMART",tests:75,price:799,mrp:3999,tag:"MOST POPULAR",special:true,list:["CBC","ESR","Fbs","HbA1c","LFT","Lipid Profile","KFT","TSH","Vitamin - D","Vitamin - B12","Iron Profile","Calcium","Urine R/E","Electrolytes"]},
+  {id:"comp",name:"PATHCHECK CAMP COMPREHENSIVE",tests:78,price:1099,mrp:4999,tag:"",special:true,list:["CBC","ESR","Fbs","HbA1c","LFT","Lipid Profile","KFT","TSH, T3, T4","Vitamin - D","Vitamin - B12","Iron Profile","Calcium","Urine R/E","Electrolytes","Amylase"]}
+ ],
+ tests:[ /* add more: {name:"Test name",price:0,mrp:0,desc:"short line"} (mrp and desc optional) */
+  {name:"Thyroid Profile",price:199,desc:"Checks thyroid function (T3, T4, TSH)."},
+  {name:"HbA1c",price:229,desc:"3-month average blood sugar level."},
+  {name:"Lipid Profile",price:249,desc:"Cholesterol and fat levels in your blood."}
+ ],
+ special:[{name:"PSA TOTAL",f:"For Men"},{name:"CA - 125",f:"For Women"}],
+ partners:[{name:"Path Care Diagnostics",img:"pathcare.png"},{name:"Tata 1mg",img:"tata1mg.png"}],
+ why:[["🧊","Cold Chain Transport","Samples travel safely to the lab"],["🏠","Free Home Collection","Say ‘Hi’ on WhatsApp"],["✅","Accurate Reports","Quality-checked results"],["💰","Affordable Packages","Camp packages from ₹399/-"]]
+};
+/* ================================================================================================ */
+const EDIT=["name","phone","wa","email","address","camp","cashback","slots","freeTests","packages","tests","special"];
+const $=s=>document.querySelector(s),R=n=>"₹"+n+"/-",esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])),
+ic={home:'<path d="M3 11l9-8 9 8v10H3z"/>',tests:'<path d="M9 3h6M10 3v6l-5 9a2 2 0 002 3h10a2 2 0 002-3l-5-9V3"/>',reg:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>',contact:'<path d="M5 3h4l2 5-2.5 1.5a11 11 0 006 6L16 13l5 2v4a2 2 0 01-2 2A16 16 0 013 5a2 2 0 012-2z"/>'};
+let items={},pk=[],tk=[],sel=[],cur="home";
+try{sel=JSON.parse(localStorage.getItem("ml_sel")||"[]")}catch(e){}
+function build(){items={};C.packages.forEach(p=>items["p"+p.id]={...p,kind:"Package"});C.tests.forEach((t,i)=>items["t"+i]={...t,kind:"Test"});pk=C.packages.map(p=>"p"+p.id);tk=C.tests.map((t,i)=>"t"+i);sel=sel.filter(k=>items[k])}
+function applyCfg(c){if(!c||typeof c!=="object")return;EDIT.forEach(k=>{const v=c[k];if(v===undefined)return;if(["slots","freeTests","packages","tests","special"].includes(k)){if(Array.isArray(v))C[k]=v}else if(k=="camp"||k=="cashback"){if(v&&typeof v=="object")C[k]={...C[k],...v}}else C[k]=v})}
+try{applyCfg(JSON.parse(localStorage.getItem("ml_cfg")||"null"))}catch(e){}
+build();
+const card=k=>{const p=items[k],pg=p.kind=="Package",s=pg?(p.list||[]).slice(0,3).join(", "):p.desc||"";
+ return `<div class="card">${p.tag?`<span class="tag">${esc(p.tag)}</span>`:""}${pg?`<span class="cnt">${esc(p.tests)} Tests</span>`:`<span class="cnt">Camp Offer</span>`}<h3>${esc(p.name)}</h3><div class="pr"><b>${R(esc(p.price))}</b>${p.mrp?`<s>${R(esc(p.mrp))}</s>`:""}</div><p>${esc(s)}${pg?` <a class="more" onclick="mo(this)">and more</a>`:""}</p>${pg?`<ul class="full">${(p.list||[]).map(x=>`<li>${esc(x)}</li>`).join("")}${p.special?"<li>PSA (Men)</li><li>CA-125 (Women)</li>":""}</ul>`:""}<button class="bk" data-k="${k}">Book Now</button></div>`};
+function mo(a){a.closest(".card").querySelector(".full").classList.toggle("o")}
+function render(){
+ $("#bn").textContent=C.name;$("#min").textContent=pk.length?Math.min(...pk.map(k=>items[k].price)):0;
+ $("#hp").innerHTML=pk.map(card).join("");$("#ho").innerHTML=tk.map(card).join("");
+ $("#ap").innerHTML=pk.map(card).join("");$("#at").innerHTML=tk.map(card).join("");
+ document.querySelectorAll(".cba").forEach(e=>e.textContent=C.cashback.amount);document.querySelectorAll(".cbm").forEach(e=>e.textContent=C.cashback.minBill);document.querySelectorAll(".cbv").forEach(e=>e.textContent=C.cashback.validTill);
+ $("#pt").innerHTML=C.partners.map(x=>`<div class="t"><img src="${esc(x.img)}" alt="${esc(x.name)}" onerror="this.replaceWith(document.createTextNode(this.alt))"></div>`).join("");
+ $("#wy").innerHTML=C.why.map(w=>`<div><span>${w[0]}</span>${w[1]}<br><small style="font-weight:400;color:#6b776f">${w[2]}</small></div>`).join("");
+ $("#ft").innerHTML=C.freeTests.map(x=>`<span class="cnt" style="font-size:12px;padding:6px 14px">${esc(x)}</span>`).join("");
+ $("#sp").innerHTML=C.special.map(x=>`<div class="pm"><small>SPECIAL</small><h4>${esc(x.name)}<br><span style="font-weight:500;font-size:12px">${esc(x.f)}</span></h4></div>`).join("");
+ const fv=$("#f").value,sv=$("#s").value;
+ $("#f").innerHTML=C.freeTests.map(x=>`<option>${esc(x)}</option>`).join("");$("#s").innerHTML=C.slots.map(x=>`<option>${esc(x)}</option>`).join("");
+ if(C.freeTests.includes(fv))$("#f").value=fv;if(C.slots.includes(sv))$("#s").value=sv;
+ const m=C.camp,L=(i,t,v,h)=>`<${h?"a href='"+esc(h)+"' target='_blank' rel='noopener'":"div"} class="ct"><span>${i}</span><div><b>${t}</b><em>${esc(v)}</em></div></${h?"a":"div"}>`,mp=/^https:\/\//.test(m.map||"")?m.map:"";
+ $("#cl").innerHTML=L("📅","Camp Date",m.date)+L("⏰","Camp Time",m.time)+L("📍","Venue",m.venue,mp)+L("🏥","Lab Address",C.address)+L("📞","Call Us",C.phone,"tel:"+C.phone)+L("💬","WhatsApp (Home Collection)","Say ‘Hi’ on "+C.phone,"https://wa.me/"+C.wa)+L("✉️","Email",C.email,"mailto:"+C.email);
+ $("#hc").href="tel:"+C.phone;$("#hw").href="https://wa.me/"+C.wa+"?text="+encodeURIComponent("Hi");
+ $("#nav").innerHTML=[["home","Home"],["tests","Tests"],["reg","Register"],["contact","Contact"]].map(t=>`<button data-t="${t[0]}" onclick="go('${t[0]}')"><svg viewBox="0 0 24 24">${ic[t[0]]}</svg>${t[1]}</button>`).join("");
+ sync();go(cur,true);
+}
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add("in")),{threshold:.1});document.querySelectorAll(".rv").forEach(e=>io.observe(e));
+function go(t,keep){cur=t;document.querySelectorAll(".tab").forEach(e=>e.classList.toggle("on",e.id==t));document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.t==t));$("#res").style.display="none";$("#q").value="";$("#main").style.display="";if(!keep)scrollTo({top:0,behavior:"smooth"});$("#bar").style.display=(t=="reg"||t=="admin")?"none":""}
+function tog(k){const i=sel.indexOf(k);i<0?sel.push(k):sel.splice(i,1);try{localStorage.setItem("ml_sel",JSON.stringify(sel))}catch(e){}sync()}
+const tot=()=>sel.reduce((a,k)=>a+items[k].price,0);
+function sync(){
+ document.querySelectorAll(".bk").forEach(b=>{const on=sel.includes(b.dataset.k);b.classList.toggle("on",on);b.textContent=on?"Added ✓":"Book Now"});
+ const t=tot(),c=C.cashback,ok=t>=c.minBill;
+ $("#bt").innerHTML=sel.length?`<b>${sel.length} selected · ${R(t)}</b><br>${ok?"🎉 ₹"+c.amount+" cashback unlocked!":"Add ₹"+(c.minBill-t)+" more to unlock ₹"+c.amount+" cashback"}`:"";
+ $("#bar").classList.toggle("on",sel.length>0);
+ $("#rsum").innerHTML=sel.length?`<div class="sm">${sel.map(k=>`<div><span>${esc(items[k].name)}</span><b>${R(items[k].price)}</b></div>`).join("")}<div style="border-top:1px dashed #b6e8cd;margin-top:4px;padding-top:6px"><b>Total (pay at camp)</b><b>${R(t)}</b></div><div style="color:${ok?"#0b8f55":"#c0392b"}"><span>${ok?"✓ ₹"+c.amount+" cashback applies":"Cashback needs min ₹"+c.minBill}</span></div></div>`:`<div class="sm">No paid tests selected yet. Go to <a href="#" onclick="go('tests');return false" style="color:var(--g1);font-weight:700">Tests</a> to add some, or just register for your free test.</div>`;
+}
+document.addEventListener("click",e=>{const b=e.target.closest(".bk");if(b)tog(b.dataset.k)});
+function srch(v){v=v.trim().toLowerCase();const r=$("#res");if(!v){r.style.display="none";$("#main").style.display="";return}
+ const m=[...pk,...tk].filter(k=>items[k].name.toLowerCase().includes(v)||(items[k].list||[]).join(" ").toLowerCase().includes(v)||(items[k].desc||"").toLowerCase().includes(v));
+ $("#main").style.display="none";r.style.display="block";r.innerHTML=m.length?m.map(card).join(""):`<p class="note" style="text-align:center;padding:30px 0">No match. Say ‘Hi’ on WhatsApp ${esc(C.phone)} for more tests.</p>`;sync()}
+function sh(o){$("#sheet").classList.toggle("on",!!o)}
+function cd(){const i=C.camp.iso;if(!i)return"";const d=Math.ceil((new Date(i)-new Date())/864e5);return d>0?`<div class="note" style="color:var(--g1);font-weight:600">⏳ Camp starts in ${d} day${d>1?"s":""}</div>`:""}
+
+/* ---------- backend calls ---------- */
+async function post(d){const r=await fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(d)});return await r.json()}
+const qget=()=>{try{return JSON.parse(localStorage.getItem("ml_q")||"[]")}catch(e){return[]}};
+async function sendReg(o){if(!API)return;try{const r=await post({action:"register",reg:o});if(!r.ok)throw 0}catch(e){try{localStorage.setItem("ml_q",JSON.stringify([...qget(),o]))}catch(_){}}}
+async function flushQ(){const q=qget();if(!API||!q.length)return;const rest=[];for(const o of q){try{const r=await post({action:"register",reg:o});if(!r.ok)rest.push(o)}catch(e){rest.push(o)}}try{localStorage.setItem("ml_q",JSON.stringify(rest))}catch(e){}}
+
+/* ---------- registration + ticket (no external redirect) ---------- */
+function tkHtml(o){const cp=C.camp,c=C.cashback,ln=(a,b)=>`<div class="ln"><span>${a}</span><b>${esc(b)}</b></div>`;
+ return `<div class="tk"><div style="font-size:11px;color:#5c685f;font-weight:600">REGISTRATION TICKET</div><div class="id">${esc(o.id)}</div><hr>${ln("Name",o.n)}${ln("Mobile",o.m)}${ln("Free test",o.f)}${ln("Slot",o.s)}${o.items&&o.items.length?ln("Selected",o.items.join(", "))+ln("Total (pay at camp)",R(o.t)):""}${ln("Cashback",o.ok?"₹"+c.amount+" ✓":"Min ₹"+c.minBill+" needed")}<hr>${ln("Camp date",cp.date)}${ln("Time",cp.time)}${ln("Venue",cp.venue)}</div>
+ ${cd()}<p class="note"><b>You’re registered.</b> Take a screenshot of this ticket and show it at the camp to claim your free test${o.ok?" and ₹"+c.amount+" cashback (valid till "+esc(c.validTill)+")":""}. T&amp;C apply.</p>
+ <button class="sub" style="background:#fff;color:var(--g1);border:1.5px solid var(--g1)" onclick="newReg()">Register another person</button>`}
+function showTicket(o){$("#form").style.display="none";const k=$("#ticket");k.style.display="block";k.innerHTML=tkHtml(o)}
+function refreshTicket(){try{const o=JSON.parse(localStorage.getItem("ml_tk")||"null");if(o)showTicket(o)}catch(e){}}
+function newReg(){try{localStorage.removeItem("ml_tk")}catch(e){}$("#form").style.display="";$("#ticket").style.display="none";["n","m","a"].forEach(i=>$("#"+i).value="");scrollTo({top:0,behavior:"smooth"})}
+function submitReg(){
+ const n=$("#n").value.trim(),m=$("#m").value.trim(),a=$("#a").value,e=$("#err");
+ if(n.length<2)return e.textContent="Please enter your name.";if(!/^[6-9]\d{9}$/.test(m))return e.textContent="Please enter a valid 10-digit mobile number.";if(!a||a<1)return e.textContent="Please enter your age.";e.textContent="";
+ const t=tot(),c=C.cashback,o={id:"ML-"+Math.random().toString(36).slice(2,7).toUpperCase(),n,m,a,g:$("#g").value,f:$("#f").value,s:$("#s").value,items:sel.map(k=>items[k].name+" "+R(items[k].price)),t,ok:t>=c.minBill,ts:new Date().toISOString()};
+ try{localStorage.setItem("ml_tk",JSON.stringify(o))}catch(_){}
+ sendReg(o);sel=[];try{localStorage.setItem("ml_sel","[]")}catch(_){}sync();
+ showTicket(o);scrollTo({top:0,behavior:"smooth"});
+}
+
+/* ---------- admin ---------- */
+let AP="",D=null;
+const toast=m=>{const t=$("#toast");t.textContent=m;t.classList.add("on");setTimeout(()=>t.classList.remove("on"),2600)};
+function admOpen(){go("admin");AP&&D?admDraw():(AP?admEdit():admLogin())}
+function admLogin(msg){$("#adm").innerHTML=`<h2>Admin login</h2>${API?"":'<p class="note" style="color:#c0392b;margin:0 0 8px">Preview mode: connect the backend (see SETUP.md) to enable admin.</p>'}<label>Password</label><input id="apw" type="password" autocomplete="current-password" onkeydown="if(event.key==='Enter')admGo()"><button class="sub" onclick="admGo()">Login</button><p class="note" id="ae" style="color:#c0392b">${msg||""}</p>`}
+async function admGo(){const e=$("#ae");if(!API)return e.textContent="Backend not connected yet.";e.textContent="Checking…";try{const r=await post({action:"login",password:$("#apw").value});if(!r.ok)return e.textContent=r.error||"Wrong password.";AP=$("#apw").value;admEdit()}catch(x){e.textContent="Could not reach the server."}}
+function admOut(){AP="";D=null;admLogin()}
+function admEdit(){D={};EDIT.forEach(k=>D[k]=JSON.parse(JSON.stringify(C[k])));admDraw()}
+const fld=(l,p,v,t)=>`<div><label>${l}</label><input data-p="${p}" data-t="${t||""}" value="${esc(v)}"${t=="num"?' type="number" inputmode="decimal"':t=="date"?' type="date"':""}></div>`;
+const ta=(l,p,v,t,r)=>`<div><label>${l}</label><textarea data-p="${p}" data-t="${t}" rows="${r||4}">${esc(v)}</textarea></div>`;
+function admDraw(){const d=D,cp=d.camp,cb=d.cashback;
+ $("#adm").innerHTML=`<h2>Admin panel</h2>
+ <div class="row"><button class="sub" style="margin:0" onclick="admSave()">Save changes</button><button class="sub" style="margin:0;background:#fff;color:var(--g1);border:1.5px solid var(--g1)" onclick="admRegs()">Registrations</button></div>
+ <h3 class="ah">Camp details</h3>${fld("Camp date (as shown to visitors)","camp.date",cp.date)}${fld("Camp time","camp.time",cp.time)}${fld("Venue / place","camp.venue",cp.venue)}${fld("Google Maps link (optional, https://…)","camp.map",cp.map)}${fld("Camp day for countdown (optional)","camp.iso",cp.iso,"date")}
+ <h3 class="ah">Cashback</h3><div class="row">${fld("Amount ₹","cashback.amount",cb.amount,"num")}${fld("Minimum bill ₹","cashback.minBill",cb.minBill,"num")}</div>${fld("Valid till","cashback.validTill",cb.validTill)}
+ <h3 class="ah">Packages</h3>${d.packages.map((p,i)=>`<div class="ab"><b>Package ${i+1}</b><button class="rm" onclick="admRm('packages',${i})">Remove</button>${fld("Name",`packages.${i}.name`,p.name)}<div class="row">${fld("No. of tests",`packages.${i}.tests`,p.tests,"num")}${fld("Price ₹",`packages.${i}.price`,p.price,"num")}${fld("MRP ₹",`packages.${i}.mrp`,p.mrp,"num")}</div>${fld("Tag (e.g. MOST POPULAR)",`packages.${i}.tag`,p.tag||"")}<label class="ck"><input type="checkbox" data-p="packages.${i}.special" data-t="chk" ${p.special?"checked":""}> Show PSA / CA-125 add-on in list</label>${ta("Tests included (one per line)",`packages.${i}.list`,(p.list||[]).join("\n"),"lines",6)}</div>`).join("")}<button class="ad" onclick="admAdd('packages')">+ Add package</button>
+ <h3 class="ah">Individual tests (camp offers)</h3>${d.tests.map((p,i)=>`<div class="ab"><b>Test ${i+1}</b><button class="rm" onclick="admRm('tests',${i})">Remove</button>${fld("Name",`tests.${i}.name`,p.name)}<div class="row">${fld("Price ₹",`tests.${i}.price`,p.price,"num")}${fld("MRP ₹ (optional)",`tests.${i}.mrp`,p.mrp||"","num")}</div>${fld("Short description",`tests.${i}.desc`,p.desc||"")}</div>`).join("")}<button class="ad" onclick="admAdd('tests')">+ Add test</button>
+ <h3 class="ah">Free tests &amp; slots</h3>${ta("Free tests (one per line)","freeTests",d.freeTests.join("\n"),"lines")}${ta("Time slots (one per line)","slots",d.slots.join("\n"),"lines",3)}${ta("Special tests (one per line: Name | For whom)","special",d.special.map(x=>x.name+" | "+x.f).join("\n"),"sp",3)}
+ <h3 class="ah">Contact</h3>${fld("Lab name","name",d.name)}${fld("Phone","phone",d.phone)}${fld("WhatsApp number (with 91)","wa",d.wa)}${fld("Email","email",d.email)}${ta("Address","address",d.address,"",3)}
+ <button class="sub" onclick="admSave()">Save changes</button><p class="note">Changes go live for every visitor as soon as you save.</p>`}
+function setP(el){const p=el.dataset.p.split("."),t=el.dataset.t;let o=D;for(let i=0;i<p.length-1;i++)o=o[p[i]];const k=p[p.length-1],v=el.value;
+ o[k]=t=="num"?(v===""?0:Number(v)):t=="chk"?el.checked:t=="lines"?v.split("\n").map(x=>x.trim()).filter(Boolean):t=="sp"?v.split("\n").map(x=>x.trim()).filter(Boolean).map(x=>{const a=x.split("|");return{name:a[0].trim(),f:(a[1]||"").trim()}}):v}
+document.addEventListener("input",e=>{const el=e.target;if(D&&el.dataset&&el.dataset.p)setP(el)});document.addEventListener("change",e=>{const el=e.target;if(D&&el.dataset&&el.dataset.p)setP(el)});
+function admAdd(k){D[k].push(k=="packages"?{id:"k"+Date.now().toString(36),name:"New package",tests:0,price:0,mrp:0,tag:"",list:[]}:{name:"New test",price:0,mrp:0,desc:""});admDraw();scrollTo({top:document.body.scrollHeight,behavior:"smooth"})}
+function admRm(k,i){if(confirm("Remove this item?")){D[k].splice(i,1);admDraw()}}
+async function admSave(){
+ if(D.packages.some(p=>!String(p.name).trim())||D.tests.some(p=>!String(p.name).trim()))return toast("Every package and test needs a name");
+ try{const r=await post({action:"save",password:AP,config:D});if(!r.ok)return toast(r.error||"Not saved");applyCfg(D);try{localStorage.setItem("ml_cfg",JSON.stringify(D))}catch(e){}build();render();toast("Saved ✓ Live for all visitors")}catch(e){toast("Could not reach the server")}}
+async function admRegs(){$("#adm").innerHTML="<h2>Registrations</h2><p class='note'>Loading…</p>";
+ try{const r=await post({action:"list",password:AP});if(!r.ok)return admOut();const rows=r.rows||[];
+ $("#adm").innerHTML=`<h2>Registrations (${rows.length})</h2><div class="row"><button class="sub" style="margin:0 0 10px" onclick="admDraw()">‹ Back to editor</button><button class="sub" style="margin:0 0 10px;background:#fff;color:var(--g1);border:1.5px solid var(--g1)" onclick="admCsv()">Download CSV</button></div>`+(rows.length?rows.slice().reverse().map(x=>`<div class="rg"><b>${esc(x[1])}</b> · ${esc(x[2])} · ${esc(x[3])}<br>${esc(x[4])} / ${esc(x[5])} · Free: ${esc(x[6])} · ${esc(x[7])}${x[8]?"<br>"+esc(x[8])+" · Total "+esc(x[9]):""}<br>Cashback: ${esc(x[10])} · <span style="color:#7a867f">${esc(x[0])}</span></div>`).join(""):"<p class='note'>No registrations yet.</p>");
+ window._rows=rows}catch(e){$("#adm").innerHTML="<h2>Registrations</h2><p class='note' style='color:#c0392b'>Could not reach the server.</p><button class='sub' onclick='admDraw()'>Back</button>"}}
+function admCsv(){const H=["Time","Ticket ID","Name","Mobile","Age","Gender","Free test","Slot","Selected tests","Total","Cashback eligible"],q=v=>'"'+String(v==null?"":v).replace(/"/g,'""')+'"';
+ const csv=[H,...(window._rows||[])].map(r=>r.map(q).join(",")).join("\n"),a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+csv],{type:"text/csv"}));a.download="camp-registrations.csv";a.click()}
+
+/* ---------- boot ---------- */
+addEventListener("scroll",()=>$("#top").classList.toggle("sc",scrollY>8));
+const sethh=()=>document.documentElement.style.setProperty("--hh",$("#top").offsetHeight+"px");addEventListener("resize",sethh);addEventListener("load",sethh);
+render();sethh();refreshTicket();setTimeout(()=>document.body.classList.remove("ld"),700);
+if(location.hash=="#admin")admOpen();
+if(API){fetch(API+"?action=config").then(r=>r.json()).then(j=>{if(j&&j.config){applyCfg(j.config);try{localStorage.setItem("ml_cfg",JSON.stringify(j.config))}catch(e){}build();render();refreshTicket()}}).catch(()=>{});flushQ()}
+</script></body></html>
