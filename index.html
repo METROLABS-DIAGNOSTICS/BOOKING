@@ -635,18 +635,46 @@ html,html.no-gl{background:#F7FBF7!important}body,.no-gl body{background:transpa
 .dets .ct em{display:block;overflow-wrap:anywhere;word-break:break-word;font:600 15px/1.4 Raleway,sans-serif;font-style:normal;margin-top:4px;color:#0B1B2E}
 .dets-top{margin:22px 0 6px}
 #locfab{background:rgba(255,255,255,.28)!important;backdrop-filter:blur(24px) saturate(1.2)!important;-webkit-backdrop-filter:blur(24px) saturate(1.2)!important;border:1px solid rgba(255,255,255,.65)!important;box-shadow:inset 0 1.5px 2px rgba(255,255,255,.7),0 14px 40px -12px rgba(1,147,37,.25)!important}
-.gf{margin:60px calc(-1*var(--pad)) -120px;background:#0a0a0a;color:#fff;border-radius:2.5rem 2.5rem 0 0;overflow:hidden;position:relative;padding-bottom:150px}
-.gm{border-bottom:1px solid rgba(255,255,255,.1);padding:20px 0;overflow:hidden}
-.gt{display:inline-flex;white-space:nowrap;font:500 clamp(28px,6vw,64px) Raleway,sans-serif;animation:gmq 26s linear infinite}
-.gt span{display:inline-flex;align-items:center;padding:0 32px}.gt span:after{content:"";width:10px;height:10px;border-radius:99px;background:#3fcf6e;margin-left:32px}
+.gf{margin:60px calc(-1*var(--pad)) -120px;color:#0B1B2E;border-radius:2.5rem 2.5rem 0 0;overflow:hidden;position:relative;padding-bottom:150px;
+ background:radial-gradient(90% 70% at 12% 0%,rgba(255,255,255,.78),transparent 60%),radial-gradient(70% 60% at 100% 100%,rgba(1,147,37,.26),transparent 65%),linear-gradient(165deg,rgba(236,250,236,.62),rgba(176,226,188,.5) 55%,rgba(63,179,90,.34));
+ -webkit-backdrop-filter:blur(26px) saturate(1.5);backdrop-filter:blur(26px) saturate(1.5);
+ border:1px solid rgba(255,255,255,.75);border-bottom:0;
+ box-shadow:inset 0 2px 3px rgba(255,255,255,.9),inset 0 -40px 80px -40px rgba(1,147,37,.18),0 -14px 44px -16px rgba(1,147,37,.28)}
+.gf:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.55) 0%,rgba(255,255,255,.12) 22%,transparent 38%)}
+.gf>*{position:relative}
+.gm{border-bottom:1px solid rgba(1,122,31,.16);padding:20px 0;overflow:hidden}
+.gt{display:inline-flex;white-space:nowrap;font:500 clamp(28px,6vw,64px) Raleway,sans-serif;color:rgba(11,27,46,.82);animation:gmq 26s linear infinite}
+.gt span{display:inline-flex;align-items:center;padding:0 32px}.gt span:after{content:"";width:10px;height:10px;border-radius:99px;background:#019325;box-shadow:0 0 0 4px rgba(1,147,37,.14);margin-left:32px}
 @keyframes gmq{to{transform:translateX(-50%)}}
 .gb{padding:56px var(--pad) 10px;max-width:1320px;margin:0 auto}
-.gl{font:400 11px "JetBrains Mono",monospace;letter-spacing:.25em;text-transform:uppercase;color:rgba(255,255,255,.4)}
+.gl{font:400 11px "JetBrains Mono",monospace;letter-spacing:.25em;text-transform:uppercase;color:rgba(1,100,30,.75)}
 .gb h3{font:500 clamp(34px,6vw,64px)/.95 Raleway,sans-serif;letter-spacing:-.03em;margin:22px 0 34px}
-.gf .dets .ct{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.15);box-shadow:none;color:#fff}
-.gf .dets .ct b{color:rgba(255,255,255,.45)}.gf .dets .ct em{color:#fff}
-.gbot{margin-top:56px;padding-top:24px;border-top:1px solid rgba(255,255,255,.1);display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;font:900 15px "Space Grotesk",sans-serif;letter-spacing:.22em}
-.gbot small{font:400 11px "JetBrains Mono",monospace;letter-spacing:.05em;color:rgba(255,255,255,.4)}
+.gf .dets .ct{background:rgba(255,255,255,.42);border-color:rgba(255,255,255,.85);box-shadow:inset 0 1.5px 2px rgba(255,255,255,.9),0 10px 26px -14px rgba(1,147,37,.35);color:#0B1B2E}
+.gf .dets .ct b{color:#3f6b4e}.gf .dets .ct em{color:#0B1B2E}
+.gbot{margin-top:56px;padding-top:24px;border-top:1px solid rgba(1,122,31,.18);color:#017a1f;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;font:900 15px "Space Grotesk",sans-serif;letter-spacing:.22em}
+.gbot small{font:400 11px "JetBrains Mono",monospace;letter-spacing:.05em;color:rgba(11,27,46,.55)}
+</style>
+<style id="reg-polish">
+/* inline field messages */
+.fe{display:flex;gap:6px;align-items:flex-start;margin-top:6px;font:500 12px/1.4 Raleway,Poppins,sans-serif;color:#B3151F}
+.fe[hidden]{display:none}
+.fe:before{content:"!";flex:0 0 auto;width:15px;height:15px;margin-top:1px;border-radius:50%;background:currentColor;color:#fff;font:700 10px/15px Raleway,sans-serif;text-align:center;-webkit-text-fill-color:#fff;box-shadow:0 0 0 0 transparent}
+.fe.w{color:#8a5a00}
+input.bad,select.bad,textarea.bad{border-color:#B3151F!important;background:#fff6f6!important;box-shadow:0 0 0 3px rgba(179,21,31,.1)}
+input.warn,select.warn,textarea.warn{border-color:#d99a00!important;background:#fffaf0!important;box-shadow:0 0 0 3px rgba(217,154,0,.12)}
+/* saved-draft note */
+.drb{display:flex;align-items:center;gap:10px;margin:10px 0 2px;padding:8px 12px;border-radius:12px;font:500 12px/1.4 Raleway,sans-serif;color:#017a1f;background:rgba(255,255,255,.55);border:1px solid rgba(1,147,37,.22);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.drb[hidden]{display:none}.drb button{margin-left:auto;font:700 12px Raleway,sans-serif;color:#017a1f;text-decoration:underline;padding:2px 4px}
+/* progress strip */
+#rps{display:flex;align-items:center;max-width:560px;margin:0 0 4px;padding:12px 16px;border-radius:16px;background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.85);box-shadow:inset 0 1.5px 2px rgba(255,255,255,.85),0 10px 26px -16px rgba(1,147,37,.4)}
+#rps .rs{display:flex;align-items:center;gap:8px;white-space:nowrap;font:600 12px Raleway,sans-serif;color:var(--mut);transition:color .3s}
+#rps .rs i{width:24px;height:24px;flex:0 0 24px;border-radius:50%;display:grid;place-items:center;font:700 11px/1 Raleway,sans-serif;font-style:normal;border:1.5px solid #c5dcbc;background:#fff;color:var(--mut);transition:.35s var(--out)}
+#rps .rs small{font:500 10px Raleway,sans-serif;opacity:.75}
+#rps .rs.cur{color:#0B1B2E}#rps .rs.cur i{border-color:var(--g);color:var(--g);box-shadow:0 0 0 4px rgba(1,147,37,.14)}
+#rps .rs.done{color:var(--gd)}#rps .rs.done i{background:var(--g);border-color:var(--g);color:#fff}
+#rps .rl{flex:1;min-width:14px;height:2px;margin:0 10px;border-radius:2px;background:#d5e7ca;position:relative;overflow:hidden}
+#rps .rl:after{content:"";position:absolute;inset:0;background:var(--g);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--out)}#rps .rl.on:after{transform:scaleX(1)}
+@media(max-width:400px){#rps{padding:10px 12px}#rps .rs small{display:none}#rps .rl{margin:0 6px}}
 </style>
 </head>
 <body class="lock">
@@ -712,7 +740,8 @@ html,html.no-gl{background:#F7FBF7!important}body,.no-gl body{background:transpa
  <h2 style="margin-top:56px">Free Tests</h2><p class="note" style="margin:-6px 0 12px">Pick any one test, free for registered customers.</p><div id="ft" style="display:flex;flex-wrap:wrap;gap:8px"></div>
  <h2 style="margin-top:56px">Special Tests</h2><div class="g2" id="sp"></div></div></section>
 
-<section class="tab" id="reg"><div class="pg"><div id="form"><div class="eb"><i></i>Chapter 02 — Register</div><h2 style="margin-top:14px">Register for the Camp</h2><p class="note" style="margin:-6px 0 6px">Registration cost ₹0/-. Takes less than a minute. You can add your family members too.</p>
+<section class="tab" id="reg"><div class="pg"><div id="rps" role="list" aria-label="Registration progress"><div class="rs cur" role="listitem"><i>1</i>Details</div><span class="rl"></span><div class="rs" role="listitem"><i>2</i>Tests <small>optional</small></div><span class="rl"></span><div class="rs" role="listitem"><i>3</i>Ticket</div></div>
+<div id="form"><div class="eb"><i></i>Chapter 02 — Register</div><h2 style="margin-top:14px">Register for the Camp</h2><p class="note" style="margin:-6px 0 6px">Registration cost ₹0/-. Takes less than a minute. You can add your family members too.</p>
  <div id="editbar"></div><div class="pcard"><div class="ph0"><b>Customer 1</b><span>You</span></div>
  <label>Full name</label><input id="n" autocomplete="name" maxlength="60" placeholder="Your name">
  <label>Mobile number (WhatsApp)</label><input id="m" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit mobile number">
@@ -1678,4 +1707,111 @@ const pre=document.getElementById('pre'),start=()=>{control.started=true};
 if(!pre||pre.classList.contains('done'))start();else{new MutationObserver((_,o)=>{if(pre.classList.contains('done')){start();o.disconnect()}}).observe(pre,{attributes:true});setTimeout(start,9000)}
 </script>
 <script>(function(){const h=document.getElementById('cdh');if(!h)return;const P='<div class="cdw"><b>⏰ Camp starts in</b><div class="cdg"><div><i>--</i><small>Days</small></div><div><i>--</i><small>Hours</small></div><div><i>--</i><small>Mins</small></div><div><i>--</i><small>Secs</small></div></div><small style="display:block;margin-top:8px;opacity:.85">Camp date to be announced — the countdown starts once it is set</small></div>';const f=()=>{if(!h.innerHTML.trim()){h.innerHTML=P}};f();new MutationObserver(f).observe(h,{childList:true})})();</script><script>(function(){const s=document.getElementById('cl'),a=document.getElementById('dets'),b=document.getElementById('dets2');if(!s)return;const c=()=>{if(a)a.innerHTML=s.innerHTML;if(b)b.innerHTML=s.innerHTML};c();new MutationObserver(c).observe(s,{childList:true,subtree:true})})();</script>
+<script id="reg-polish-js">
+(function(){
+"use strict";
+var Q=function(x){return document.querySelector(x)},QA=function(x){return Array.prototype.slice.call(document.querySelectorAll(x))};
+var FIELDS='#n,#m,#a,#fam [data-fm="n"],#fam [data-fm="a"],#fam [data-fm="p"]';
+var SUMMARY="Please fix the highlighted fields.",DK="ml_draft_v1",uid=0;
+var editing=function(){try{return !!EDIT_ID}catch(e){return false}};
+var ticketOn=function(){var t=Q("#ticket");return !!t&&t.style.display==="block"};
+
+/* ---------- 1. per-field validation ---------- */
+function kind(el){if(el.id==="n"||el.dataset.fm==="n")return"name";if(el.id==="m")return"mobile";if(el.id==="a"||el.dataset.fm==="a")return"age";if(el.dataset.fm==="p")return"phone";return""}
+function check(el){var v=el.value.trim(),k=kind(el),fam=!!el.closest("#fam");
+ if(k==="name"){if(!v)return fam?"Enter this person’s name, or remove this card.":"Please enter your full name.";if(!NAMEOK(v))return"Use letters only (at least 2), with no numbers or links."}
+ if(k==="mobile"){if(!v)return"Please enter your 10-digit mobile number.";if(!/^[6-9]\d{9}$/.test(v))return"Mobile number must be 10 digits and start with 6, 7, 8 or 9."}
+ if(k==="age"){if(!v)return fam?"Enter this person’s age.":"Please enter your age.";var a=+v;if(!(a>=1&&a<=110))return"Age must be between 1 and 110."}
+ if(k==="phone"&&v&&!/^[6-9]\d{9}$/.test(v))return"Enter a 10-digit number, or leave this empty.";
+ return""}
+function slot(el){var n=el.nextElementSibling;if(!n||!n.classList.contains("fe")){n=document.createElement("div");n.className="fe";n.id="fe"+(++uid);n.setAttribute("aria-live","polite");n.hidden=true;el.insertAdjacentElement("afterend",n)}return n}
+function show(el,msg,type){var s=slot(el);
+ if(!msg){s.hidden=true;s.textContent="";el.classList.remove("bad","warn");el.removeAttribute("aria-invalid");el.removeAttribute("aria-describedby");return}
+ s.hidden=false;s.className="fe"+(type==="w"?" w":"");s.textContent=msg;el.setAttribute("aria-describedby",s.id);
+ el.classList.toggle("bad",type!=="w");el.classList.toggle("warn",type==="w");
+ if(type==="w")el.removeAttribute("aria-invalid");else el.setAttribute("aria-invalid","true")}
+
+/* ---------- 2. duplicate warnings ---------- */
+function oldKeys(){var old=[];try{old=regsGet()}catch(e){}
+ if(editing()){try{var pv=tkGet();if(pv)old=old.filter(function(k){return !(pv.people||[]).map(function(x){return nk(x.n,pv.m)}).includes(k)})}catch(e){}}
+ return old}
+function dupPass(){var m=Q("#m").value.trim(),mOK=/^[6-9]\d{9}$/.test(m),old=oldKeys(),seen={},first=null;
+ QA('#n,#fam [data-fm="n"]').forEach(function(el,i){
+  if(el.classList.contains("bad"))return;
+  var v=el.value.trim(),msg="";
+  if(v&&NAMEOK(v)){var key=nk(v,m),nm=key.split("|")[0];
+   if(seen[nm]!==undefined)msg="Same name as Customer "+(seen[nm]+1)+". Please check the names.";
+   else if(mOK&&old.includes(key))msg="Already registered with this mobile number. To change details, use “Edit my registration” on your ticket.";
+   if(seen[nm]===undefined)seen[nm]=i}
+  if(msg){show(el,msg,"w");first=first||el}
+  else if(el.classList.contains("warn"))show(el,"")});
+ return first}
+
+/* ---------- show errors: on leaving a field, while fixing one, and on submit ---------- */
+function paint(el,force){if(!el.dataset.t&&!force)return;var m=check(el);show(el,m,"e");if(!m)dupPass()}
+function validateAll(){var first=null;
+ QA(FIELDS).forEach(function(el){el.dataset.t="1";var m=check(el);if(m){show(el,m,"e");first=first||el}else if(el.classList.contains("bad"))show(el,"")});
+ var d=dupPass();return first||d}
+document.addEventListener("focusout",function(e){var el=e.target;if(el.matches&&el.matches(FIELDS)){el.dataset.t="1";paint(el,true)}});
+document.addEventListener("input",function(e){var el=e.target;if(!el.matches||!el.closest("#form"))return;
+ if(el.matches(FIELDS)){if(el.dataset.t||el.classList.contains("bad"))paint(el,true);if(el.matches('#n,#m,#fam [data-fm="n"]'))dupPass();
+  var er=Q("#err");if(er&&er.textContent===SUMMARY&&!Q("#form .bad,#form .warn"))er.textContent=""}
+ draftSave();prog()});
+document.addEventListener("change",function(e){if(e.target.closest&&e.target.closest("#form")){draftSave();prog()}});
+
+/* wrap the real submit: field errors first, then the original logic */
+var realSubmit=window.submitReg;
+window.submitReg=function(){var er=Q("#err");
+ if(!(Q("#hp_site")||{}).value){var bad=validateAll();
+  if(bad){er.textContent=SUMMARY;bad.focus({preventScroll:true});bad.scrollIntoView({block:"center",behavior:"smooth"});prog();return}}
+ er.textContent="";return realSubmit.apply(this,arguments)};
+/* server says someone is already registered -> point at the right name field */
+var errEl=Q("#err");if(errEl)new MutationObserver(function(){var t=errEl.textContent.toLowerCase();
+ if(t.indexOf("already registered with this mobile")<0)return;var hit=null;
+ QA('#n,#fam [data-fm="n"]').forEach(function(el){var v=el.value.trim().toLowerCase();
+  if(v&&t.indexOf(v)>-1){show(el,"Already registered with this mobile number. To change details, use “Edit my registration” on your ticket.","w");hit=hit||el}});
+ if(hit){errEl.textContent=SUMMARY;hit.scrollIntoView({block:"center",behavior:"smooth"})}}).observe(errEl,{childList:true,characterData:true,subtree:true});
+
+/* ---------- 3. save what people have typed ---------- */
+var drb=document.createElement("div");drb.className="drb";drb.hidden=true;
+drb.innerHTML='<span></span><button type="button">Clear draft</button>';
+var eb=Q("#editbar");if(eb)eb.insertAdjacentElement("beforebegin",drb);
+var drTxt=drb.firstChild,tmr;
+function note(t){drTxt.textContent=t;drb.hidden=false}
+function snap(){try{famSnap()}catch(e){}return{n:Q("#n").value,m:Q("#m").value,a:Q("#a").value,g:Q("#g").value,f:Q("#f").value,s:Q("#s").value,fam:(FAM||[]).map(function(p){return{n:p.n,a:p.a,g:p.g,p:p.p,f:p.f}}),t:Date.now()}}
+function draftSave(){clearTimeout(tmr);tmr=setTimeout(function(){if(editing()||ticketOn())return;var d=snap();
+ try{if(!d.n&&!d.m&&!d.a&&!d.fam.length){localStorage.removeItem(DK);drb.hidden=true}else{localStorage.setItem(DK,JSON.stringify(d));note("✓ Draft saved on this device")}}catch(e){}},350)}
+function draftClear(){clearTimeout(tmr);try{localStorage.removeItem(DK)}catch(e){}drb.hidden=true}
+function setSel(el,v){if(v&&QA("#"+el.id+" option").some(function(o){return o.value===v||o.text===v}))el.value=v}
+function restore(){var d=null;try{d=JSON.parse(localStorage.getItem(DK)||"null")}catch(e){}
+ if(!d||editing()||tkGet())return;
+ if(Date.now()-d.t>7*864e5){draftClear();return}
+ Q("#n").value=d.n||"";Q("#m").value=d.m||"";Q("#a").value=d.a||"";setSel(Q("#g"),d.g);setSel(Q("#f"),d.f);setSel(Q("#s"),d.s);
+ FAM=(d.fam||[]).slice(0,MAXFAM).map(function(p){return{n:p.n||"",a:p.a||"",g:p.g||"Male",p:p.p||"",f:p.f||""}});famDraw();
+ if(!T0)T0=d.t;note("Draft restored — we saved what you typed.")}
+drb.querySelector("button").addEventListener("click",function(){
+ ["#n","#m","#a"].forEach(function(s){Q(s).value=""});Q("#g").selectedIndex=0;Q("#f").selectedIndex=0;
+ FAM=[];famDraw();QA(FIELDS+",#g,#f").forEach(function(el){delete el.dataset.t;show(el,"")});
+ Q("#err").textContent="";draftClear();prog()});
+
+/* ---------- 4. progress strip: Details > Tests > Ticket ---------- */
+function detailsOK(){return QA(FIELDS).every(function(el){return !check(el)})}
+function prog(){var r=Q("#rps");if(!r)return;var st=r.querySelectorAll(".rs"),ln=r.querySelectorAll(".rl"),
+ done=[detailsOK(),(typeof sel!=="undefined"&&sel.length>0),false];
+ if(ticketOn())done=[true,true,true];
+ var cur=done.indexOf(false);
+ st.forEach(function(el,i){el.classList.toggle("done",done[i]);el.classList.toggle("cur",i===cur);
+  el.removeAttribute("aria-current");if(i===cur)el.setAttribute("aria-current","step");
+  el.querySelector("i").textContent=done[i]?"✓":String(i+1)});
+ ln[0].classList.toggle("on",done[0]);ln[1].classList.toggle("on",done[1])}
+document.addEventListener("click",function(){setTimeout(prog,0)});
+
+var showT=window.showTicket;window.showTicket=function(o){var r=showT.apply(this,arguments);draftClear();prog();return r};
+var newR=window.newReg;window.newReg=function(){var r=newR.apply(this,arguments);draftClear();
+ QA(FIELDS).forEach(function(el){delete el.dataset.t;show(el,"")});Q("#err").textContent="";prog();return r};
+var goR=window.go;window.go=function(){var r=goR.apply(this,arguments);setTimeout(prog,0);return r};
+
+restore();prog();addEventListener("load",prog);
+})();
+</script>
 </body></html>
