@@ -604,9 +604,81 @@ p:has(+ .full.o) .more:after{transform:rotate(-135deg) translate(-1px,-1px)}
   #nav .nvi,.card .full,.card .full.o,#cert,#cert>div,#mlundo{transition-duration:.001ms!important;transition-delay:0s!important}
   .tab.on.slr,.tab.on.sll,.bk.on,.sm.rst,#nav button svg.bump{animation:none!important}
 }
-</style></head>
+</style><link rel="preconnect" href="https://cdn.jsdelivr.net"><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<style id="gravity-skin">
+#gl{display:block!important;background:transparent!important}
+#gbg{position:fixed;inset:0;z-index:-1;transition:background 1.2s cubic-bezier(.65,0,.35,1);background:radial-gradient(circle at center,#fff 0%,#eaf8ee 35%,#bfe8c9 100%)}
+#gbg.s1{background:radial-gradient(circle at center,#fff 0%,#fbffe5 38%,#e8ff9c 100%)}
+#gbg.s2{background:radial-gradient(circle at center,#fff 0%,#fff0f1 38%,#ffd1d5 100%)}
+body,button,input,select,textarea{font-family:Raleway,Poppins,system-ui,sans-serif!important}
+#bn{font-family:"Space Grotesk",Raleway,sans-serif!important;font-weight:900!important}
+.disp,.pg h2{text-transform:none!important;font-weight:500!important;letter-spacing:-.03em!important}
+.eb,.pi small,.note{font-family:"JetBrains Mono",monospace!important}
+#pre{background:radial-gradient(circle at 50% 42%,#fff 0%,#eef8f0 45%,#d3eedb 100%)!important}
+.pb{height:2px!important;background:rgba(1,147,37,.14)!important;border-radius:99px}.pb i{background:linear-gradient(90deg,#3fcf6e,#017a1f)!important;box-shadow:0 0 14px rgba(1,147,37,.45)}
+.help,.sr{background:rgba(255,255,255,.2);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);box-shadow:inset 0 1.5px 2px rgba(255,255,255,.7),0 8px 30px rgba(0,0,0,.04)}
+
+html,html.no-gl{background:#F7FBF7!important}body,.no-gl body{background:transparent!important}
+#home>div:first-child,.panel{background:transparent!important;border-radius:0!important}
+.cb,.pm,.svc,.rate,.bn2,.sw:not(#pc)>*{background:rgba(255,255,255,.28)!important;backdrop-filter:blur(24px)!important;-webkit-backdrop-filter:blur(24px)!important;border:1px solid rgba(255,255,255,.65)!important;border-radius:1.4rem!important;box-shadow:inset 0 1.5px 2px rgba(255,255,255,.7),0 14px 40px -12px rgba(1,147,37,.18)!important}
+.btn,.sub,.pm button,.xb{border-radius:99px!important}.help{color:#0B1B2E!important}.help:hover{color:#fff!important}
+.ht{max-width:min(980px,100%)!important}
+#h1,.ht .disp{font-size:clamp(44px,8.4vw,104px)!important;line-height:.95!important;letter-spacing:-.045em!important;max-width:13ch}
+.hs{font-size:clamp(15px,1.6vw,19px)!important;max-width:34rem;color:#404040!important;line-height:1.5}
+.hd2 b{display:block;font-size:clamp(28px,4vw,56px);font-weight:500;letter-spacing:-.03em;line-height:1}
+@media(min-width:761px){#nav button{text-transform:none!important;letter-spacing:0!important;font-size:14px!important}}
+@media(max-width:767px){.cb,.pm,.svc,.rate,.bn2,.sw:not(#pc)>*,.dets .ct,#locfab{backdrop-filter:blur(14px)!important;-webkit-backdrop-filter:blur(14px)!important}}
+.dets{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.dets .ct{display:flex!important;align-items:center;gap:14px;padding:16px 20px;border-radius:1.2rem;text-decoration:none;color:inherit;background:rgba(255,255,255,.3);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border:1px solid rgba(255,255,255,.65);box-shadow:inset 0 1.5px 2px rgba(255,255,255,.7),0 10px 30px -12px rgba(1,147,37,.2)}
+.dets .ct>div{min-width:0;flex:1}.dets .ct{min-width:0}.dets .ct b{display:block;font:400 10px "JetBrains Mono",monospace;letter-spacing:.2em;text-transform:uppercase;color:#6b7f90}
+.dets .ct em{display:block;overflow-wrap:anywhere;word-break:break-word;font:600 15px/1.4 Raleway,sans-serif;font-style:normal;margin-top:4px;color:#0B1B2E}
+.dets-top{margin:22px 0 6px}
+#locfab{background:rgba(255,255,255,.28)!important;backdrop-filter:blur(24px) saturate(1.2)!important;-webkit-backdrop-filter:blur(24px) saturate(1.2)!important;border:1px solid rgba(255,255,255,.65)!important;box-shadow:inset 0 1.5px 2px rgba(255,255,255,.7),0 14px 40px -12px rgba(1,147,37,.25)!important}
+.gf{margin:60px calc(-1*var(--pad)) -120px;color:#0B1B2E;border-radius:2.5rem 2.5rem 0 0;overflow:hidden;position:relative;padding-bottom:150px;
+ background:radial-gradient(90% 70% at 12% 0%,rgba(255,255,255,.78),transparent 60%),radial-gradient(70% 60% at 100% 100%,rgba(1,147,37,.26),transparent 65%),linear-gradient(165deg,rgba(236,250,236,.62),rgba(176,226,188,.5) 55%,rgba(63,179,90,.34));
+ -webkit-backdrop-filter:blur(26px) saturate(1.5);backdrop-filter:blur(26px) saturate(1.5);
+ border:1px solid rgba(255,255,255,.75);border-bottom:0;
+ box-shadow:inset 0 2px 3px rgba(255,255,255,.9),inset 0 -40px 80px -40px rgba(1,147,37,.18),0 -14px 44px -16px rgba(1,147,37,.28)}
+.gf:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.55) 0%,rgba(255,255,255,.12) 22%,transparent 38%)}
+.gf>*{position:relative}
+.gm{border-bottom:1px solid rgba(1,122,31,.16);padding:20px 0;overflow:hidden}
+.gt{display:inline-flex;white-space:nowrap;font:500 clamp(28px,6vw,64px) Raleway,sans-serif;color:rgba(11,27,46,.82);animation:gmq 26s linear infinite}
+.gt span{display:inline-flex;align-items:center;padding:0 32px}.gt span:after{content:"";width:10px;height:10px;border-radius:99px;background:#019325;box-shadow:0 0 0 4px rgba(1,147,37,.14);margin-left:32px}
+@keyframes gmq{to{transform:translateX(-50%)}}
+.gb{padding:56px var(--pad) 10px;max-width:1320px;margin:0 auto}
+.gl{font:400 11px "JetBrains Mono",monospace;letter-spacing:.25em;text-transform:uppercase;color:rgba(1,100,30,.75)}
+.gb h3{font:500 clamp(34px,6vw,64px)/.95 Raleway,sans-serif;letter-spacing:-.03em;margin:22px 0 34px}
+.gf .dets .ct{background:rgba(255,255,255,.42);border-color:rgba(255,255,255,.85);box-shadow:inset 0 1.5px 2px rgba(255,255,255,.9),0 10px 26px -14px rgba(1,147,37,.35);color:#0B1B2E}
+.gf .dets .ct b{color:#3f6b4e}.gf .dets .ct em{color:#0B1B2E}
+.gbot{margin-top:56px;padding-top:24px;border-top:1px solid rgba(1,122,31,.18);color:#017a1f;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;font:900 15px "Space Grotesk",sans-serif;letter-spacing:.22em}
+.gbot small{font:400 11px "JetBrains Mono",monospace;letter-spacing:.05em;color:rgba(11,27,46,.55)}
+</style>
+<style id="reg-polish">
+/* inline field messages */
+.fe{display:flex;gap:6px;align-items:flex-start;margin-top:6px;font:500 12px/1.4 Raleway,Poppins,sans-serif;color:#B3151F}
+.fe[hidden]{display:none}
+.fe:before{content:"!";flex:0 0 auto;width:15px;height:15px;margin-top:1px;border-radius:50%;background:currentColor;color:#fff;font:700 10px/15px Raleway,sans-serif;text-align:center;-webkit-text-fill-color:#fff;box-shadow:0 0 0 0 transparent}
+.fe.w{color:#8a5a00}
+input.bad,select.bad,textarea.bad{border-color:#B3151F!important;background:#fff6f6!important;box-shadow:0 0 0 3px rgba(179,21,31,.1)}
+input.warn,select.warn,textarea.warn{border-color:#d99a00!important;background:#fffaf0!important;box-shadow:0 0 0 3px rgba(217,154,0,.12)}
+/* saved-draft note */
+.drb{display:flex;align-items:center;gap:10px;margin:10px 0 2px;padding:8px 12px;border-radius:12px;font:500 12px/1.4 Raleway,sans-serif;color:#017a1f;background:rgba(255,255,255,.55);border:1px solid rgba(1,147,37,.22);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.drb[hidden]{display:none}.drb button{margin-left:auto;font:700 12px Raleway,sans-serif;color:#017a1f;text-decoration:underline;padding:2px 4px}
+/* progress strip */
+#rps{display:flex;align-items:center;max-width:560px;margin:0 0 4px;padding:12px 16px;border-radius:16px;background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.85);box-shadow:inset 0 1.5px 2px rgba(255,255,255,.85),0 10px 26px -16px rgba(1,147,37,.4)}
+#rps .rs{display:flex;align-items:center;gap:8px;white-space:nowrap;font:600 12px Raleway,sans-serif;color:var(--mut);transition:color .3s}
+#rps .rs i{width:24px;height:24px;flex:0 0 24px;border-radius:50%;display:grid;place-items:center;font:700 11px/1 Raleway,sans-serif;font-style:normal;border:1.5px solid #c5dcbc;background:#fff;color:var(--mut);transition:.35s var(--out)}
+#rps .rs small{font:500 10px Raleway,sans-serif;opacity:.75}
+#rps .rs.cur{color:#0B1B2E}#rps .rs.cur i{border-color:var(--g);color:var(--g);box-shadow:0 0 0 4px rgba(1,147,37,.14)}
+#rps .rs.done{color:var(--gd)}#rps .rs.done i{background:var(--g);border-color:var(--g);color:#fff}
+#rps .rl{flex:1;min-width:14px;height:2px;margin:0 10px;border-radius:2px;background:#d5e7ca;position:relative;overflow:hidden}
+#rps .rl:after{content:"";position:absolute;inset:0;background:var(--g);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--out)}#rps .rl.on:after{transform:scaleX(1)}
+@media(max-width:400px){#rps{padding:10px 12px}#rps .rs small{display:none}#rps .rl{margin:0 6px}}
+</style>
+</head>
 <body class="lock">
-<canvas id="gl" aria-hidden="true"></canvas><div id="vig"></div><div id="grain"></div>
+<div id="gbg"></div><canvas id="gl" aria-hidden="true"></canvas><div id="vig"></div><div id="grain"></div>
 <div id="pre"><div class="pi"><img class="plogo" src="logo.webp" alt="METROLABS Healthcare Diagnostics"><div class="pb"><i id="pf"></i></div><small>Preparing the lab</small></div></div>
 
 <header class="top" id="top">
@@ -659,6 +731,7 @@ p:has(+ .full.o) .more:after{transform:rotate(-135deg) translate(-1px,-1px)}
  <div class="sec s1" id="bdw" style="display:none"><div class="nbh rv"><span>Samples are processed at</span><b>NABL-accredited labs</b></div><div class="nbl rv" id="bdl"></div><button type="button" class="nbc" onclick="certOpen()">Certificates</button></div><div class="sec s1"><div class="hd rv"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#019325" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>Why METROLABS</div><div class="wy rv" id="wy"></div></div>
 
  <div class="ty rv"><svg viewBox="0 0 24 24" width="44" height="44"><path d="M12 21s-8-5.2-8-11a4.6 4.6 0 018-3 4.6 4.6 0 018 3c0 5.8-8 11-8 11z" fill="#b3151f"/></svg><p>Your trust makes us better, thank you for choosing METROLABS.<br>Here’s to continuing this journey together!</p><a href="#admin" onclick="admOpen();return false" class="stf">Staff login</a></div>
+<footer class="gf"><div class="gm"><div class="gt"><span>Free tests</span><span>Home collection</span><span>Camp-price packages</span><span>Know your body</span><span>Free tests</span><span>Home collection</span><span>Camp-price packages</span><span>Know your body</span></div></div><div class="gb"><div class="gl">[ Visit or call us ]</div><h3>Questions about<br>your health check?</h3><div class="dets" id="dets"></div><div class="gbot"><span>METROLABS</span><small>Free Health Check-up Camp &mdash; T&amp;C apply</small></div></div></footer>
 </section>
 
 <section class="tab" id="tests"><div class="pg"><div class="eb"><i></i>Chapter 01 — Tests</div><h2 style="margin-top:14px">Camp Packages</h2><div class="xo" id="xhp" style="max-width:560px"><b style="font-size:12px;letter-spacing:.14em;text-transform:uppercase">Which package suits me?</b><div class="row"><div><label>Age</label><select id="xage"><option value="0">Under 30</option><option value="1">30 – 45</option><option value="2">Above 45</option></select></div><div><label>Main concern</label><select id="xcon"><option value="gen">General check-up</option><option value="dia">Diabetes / sugar</option><option value="thy">Thyroid</option><option value="hrt">Cholesterol / heart</option><option value="vit">Tiredness / vitamins</option><option value="wom">Women's health</option></select></div></div><button class="xb" onclick="suggest()">Suggest</button><div id="xsg" class="note"></div></div>
@@ -667,7 +740,8 @@ p:has(+ .full.o) .more:after{transform:rotate(-135deg) translate(-1px,-1px)}
  <h2 style="margin-top:56px">Free Tests</h2><p class="note" style="margin:-6px 0 12px">Pick any one test, free for registered customers.</p><div id="ft" style="display:flex;flex-wrap:wrap;gap:8px"></div>
  <h2 style="margin-top:56px">Special Tests</h2><div class="g2" id="sp"></div></div></section>
 
-<section class="tab" id="reg"><div class="pg"><div id="form"><div class="eb"><i></i>Chapter 02 — Register</div><h2 style="margin-top:14px">Register for the Camp</h2><p class="note" style="margin:-6px 0 6px">Registration cost ₹0/-. Takes less than a minute. You can add your family members too.</p>
+<section class="tab" id="reg"><div class="pg"><div id="rps" role="list" aria-label="Registration progress"><div class="rs cur" role="listitem"><i>1</i>Details</div><span class="rl"></span><div class="rs" role="listitem"><i>2</i>Tests <small>optional</small></div><span class="rl"></span><div class="rs" role="listitem"><i>3</i>Ticket</div></div>
+<div id="form"><div class="eb"><i></i>Chapter 02 — Register</div><h2 style="margin-top:14px">Register for the Camp</h2><p class="note" style="margin:-6px 0 6px">Registration cost ₹0/-. Takes less than a minute. You can add your family members too.</p>
  <div id="editbar"></div><div class="pcard"><div class="ph0"><b>Customer 1</b><span>You</span></div>
  <label>Full name</label><input id="n" autocomplete="name" maxlength="60" placeholder="Your name">
  <label>Mobile number (WhatsApp)</label><input id="m" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit mobile number">
@@ -1433,6 +1507,311 @@ safe(()=>{
     return r;
   };
 });
+})();
+</script>
+<script type="module">
+import * as THREE from 'three';
+const control={progress:0,started:false},mousePos={x:99,y:99,isDown:false};
+addEventListener('pointermove',e=>{mousePos.x=(e.clientX/innerWidth)*2-1;mousePos.y=-(e.clientY/innerHeight)*2+1});
+addEventListener('mousedown',()=>mousePos.isDown=true);addEventListener('mouseup',()=>mousePos.isDown=false);
+/* ---------- WebGL scene ---------- */
+let sceneReady=false;
+function buildScene(ballColor){
+ 
+ const canvas=document.getElementById('gl');
+ const W=()=>innerWidth,H=()=>innerHeight;
+ const scene=new THREE.Scene();
+ const camera=new THREE.PerspectiveCamera(38,W()/H(),.1,100);camera.position.set(0,0,11);
+ const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true,powerPreference:'high-performance'});
+ renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<768?1.5:2));renderer.setSize(W(),H());
+ renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;
+ renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+ const hemiLight=new THREE.HemisphereLight(0xffffff,new THREE.Color(ballColor),1.6);scene.add(hemiLight);
+ const keyLight=new THREE.DirectionalLight(0xffffff,1.4);keyLight.position.set(-6,10,8);keyLight.castShadow=true;
+ keyLight.shadow.mapSize.width=innerWidth<768?1024:2048;keyLight.shadow.mapSize.height=innerWidth<768?1024:2048;
+ Object.assign(keyLight.shadow.camera,{near:.5,far:30,left:-8,right:8,top:8,bottom:-8});
+ keyLight.shadow.bias=-.0003;keyLight.shadow.radius=12;scene.add(keyLight);
+ const rim=new THREE.DirectionalLight(0xffffff,1.25);rim.position.set(8,7,-8);scene.add(rim);
+ const front=new THREE.DirectionalLight(0xffffff,.4);front.position.set(0,0,11);scene.add(front);
+ const side=new THREE.DirectionalLight(0xffffff,.3);side.position.set(-9,-2,4);scene.add(side);
+
+ let viewportWidth=10,viewportHeight=6;
+ const updateFrustumBounds=()=>{const f=THREE.MathUtils.degToRad(camera.fov);viewportHeight=2*Math.tan(f/2)*camera.position.z;viewportWidth=viewportHeight*(W()/H())};
+ updateFrustumBounds();
+ const ballCount=innerWidth<768?54:96;
+
+ const C=h=>new THREE.Color(h);
+ const getDynamicColors=base=>{const hex=base.toLowerCase();
+  if(hex==='#019325')return{pastel:C('#EAF8EE'),light:C('#9ADBAB'),medium:C('#1FA84A'),deep:C('#017A1F'),glass:C('#4FCB7E')};
+  if(hex==='#e1fc03')return{pastel:C('#FBFFE2'),light:C('#EFFE69'),medium:C('#E1FC03'),deep:C('#B1E200'),glass:C('#DCFF32')};
+  if(hex==='#ffc5c2'||hex==='#ffa19e')return{pastel:C('#FFF5F4'),light:C('#FFECEB'),medium:C('#FFA6B3'),deep:C('#FF4D6D'),glass:C('#FFA6B3')};
+  if(hex==='#96e5ff')return{pastel:C('#F0F9FF'),light:C('#C9F1FF'),medium:C('#96E5FF'),deep:C('#2BA5FF'),glass:C('#98E4FF')};
+  if(hex==='#2f69ff')return{pastel:C('#ECEFFF'),light:C('#A8C1FF'),medium:C('#2F69FF'),deep:C('#0A33BF'),glass:C('#4D80FF')};
+  const c=C(base);return{pastel:c.clone().offsetHSL(0,-.15,.25),light:c.clone().offsetHSL(0,-.05,.12),medium:c.clone(),deep:c.clone().offsetHSL(.01,.1,-.12),glass:c.clone()}};
+ const palette=getDynamicColors(ballColor),isBlack=false;
+ const palHero=palette,palLime=getDynamicColors('#E1FC03'),palPink=getDynamicColors('#FFC5C2');
+ const ROLES=['pastel','light','medium','deep','glass'];
+ const curPal={pastel:new THREE.Color(),light:new THREE.Color(),medium:new THREE.Color(),deep:new THREE.Color(),glass:new THREE.Color()};
+
+ const sphereGeometry=new THREE.SphereGeometry(1,48,48);const balls=[];
+ for(let i=0;i<ballCount;i++){
+  let radius=.33;const rand=Math.random();
+  if(rand<.3)radius=.27+Math.random()*.12;else if(rand<.8)radius=.42+Math.random()*.18;else radius=.66+Math.random()*.21;
+  const mass=Math.pow(radius,3);
+  let chosen=palette.medium,color=palette.medium,mat,role='medium';
+  const isGlass=Math.random()<.22&&!isBlack;
+  if(isGlass){
+   mat=new THREE.MeshPhysicalMaterial({color:palette.glass,roughness:.08,metalness:0,clearcoat:1,clearcoatRoughness:.03,transmission:.95,ior:1.485,thickness:2.2,specularColor:C('#ffffff'),specularIntensity:1,attenuationColor:palette.pastel,attenuationDistance:1,emissive:palette.glass,emissiveIntensity:.12,transparent:true});
+   color=palette.glass;role='glass';
+  }else{
+   const r=Math.random();
+   if(r<.25){chosen=palette.pastel;role='pastel'}else if(r<.55){chosen=palette.light;role='light'}else if(r<.85){chosen=palette.medium;role='medium'}else{chosen=palette.deep;role='deep'}
+   mat=new THREE.MeshPhysicalMaterial({color:chosen,roughness:.44,metalness:0,clearcoat:.24,clearcoatRoughness:.35,emissive:chosen,emissiveIntensity:.08,transparent:true});
+   color=chosen;
+  }
+  const group=new THREE.Group();const mesh=new THREE.Mesh(sphereGeometry,mat);
+  mesh.scale.setScalar(radius);mesh.castShadow=true;mesh.receiveShadow=true;group.add(mesh);scene.add(group);
+  balls.push({id:i,radius,mass,position:new THREE.Vector3(),velocity:new THREE.Vector3(),meshGroup:group,sphere:mesh,material:mat,role,isGlass,visualScale:radius,color,restPosition:new THREE.Vector3(),shapeTarget:new THREE.Vector3(),angleY:Math.random()*Math.PI*2,angleZ:.1+Math.random()*.45});
+ }
+ const meanRadius=balls.reduce((s,b)=>s+b.radius,0)/balls.length;let shapeScale=1;
+
+ const inHeart=(x,y)=>{const a=x*x+y*y-1;return a*a*a-x*x*y*y*y<=0};
+ const assignHeartTargets=()=>{
+  const S=Math.min(viewportWidth*.30,viewportHeight*.27),baseCY=-viewportHeight*.03;
+  shapeScale=Math.max(.3,Math.min(1,(S*.45/2.3)/meanRadius));
+  for(const b of balls){let x=0,y=0,t=0;
+   do{x=(Math.random()*2-1)*1.25;y=Math.random()*2.55-1.4;t++}while(!inHeart(x,y)&&t<60);
+   b.shapeTarget.set(x*S,(y+.12)*S+baseCY,(Math.random()-.5)*.35)}};
+ assignHeartTargets();
+
+ const scatterFar=inward=>{
+  const R=Math.max(viewportWidth,viewportHeight)*1.5;
+  for(const b of balls){const a=Math.random()*Math.PI*2;
+   const px=Math.cos(a)*R*1.25,py=Math.sin(a)*R*.85,pz=(Math.random()-.5)*4;
+   b.position.set(px,py,pz);b.meshGroup.position.copy(b.position);
+   if(inward)b.velocity.set(-px,-py,-pz).normalize().multiplyScalar(.08+Math.random()*.05);else b.velocity.set(0,0,0)}};
+ scatterFar(false);
+
+ const params={gravity:0,rebound:-.3,mouseRepelForce:.05,mouseRepelRadius:4.4,damping:.91,centerAttractForce:.0035,bounciness:.02};
+ const mouseProjVec=new THREE.Vector3(),mouseWorld3D=new THREE.Vector3();
+ const updateMouse3D=()=>{mouseProjVec.set(mousePos.x,mousePos.y,.5);mouseProjVec.unproject(camera);
+  const dir=mouseProjVec.sub(camera.position).normalize();const d=-camera.position.z/dir.z;
+  mouseWorld3D.copy(camera.position).add(dir.multiplyScalar(d))};
+ const clamp01=v=>v<0?0:v>1?1:v;
+ const smoothstep=(a,b,x)=>{const t=clamp01((x-a)/(b-a));return t*t*(3-2*t)};
+ const lerp=(a,b,t)=>a+(b-a)*t;const easeOutCubic=t=>1-Math.pow(1-t,3);
+
+ let raf=0;const clock=new THREE.Clock();let localStarted=false,entranceStart=0,reported=false;
+ const diffVec=new THREE.Vector3(),collideDiff=new THREE.Vector3(),relVel=new THREE.Vector3(),deltaPos=new THREE.Vector3(),rotAxis=new THREE.Vector3(),prevMouseWorld=new THREE.Vector3();
+ let mouseSpeed=0;
+
+ let subSteps=4,fN=0,fT=0,lastF=performance.now(),adapted=false;
+ const sim=()=>{
+  raf=requestAnimationFrame(sim);
+  const nowF=performance.now();if(!adapted&&localStarted){fT+=nowF-lastF;if(++fN===120){adapted=true;if(fT/fN>26){renderer.setPixelRatio(1);renderer.setSize(W(),H());subSteps=2}}}lastF=nowF;
+  const time=clock.getElapsedTime();clock.getDelta();updateMouse3D();
+  const ctrl=control;
+  if(ctrl.started&&!localStarted){localStarted=true;entranceStart=time;scatterFar(true)}
+  if(!localStarted){renderer.render(scene,camera);if(!reported){reported=true;sceneReady=true}return}
+  const progress=ctrl.progress||0;
+  const heroF=1-smoothstep(.30,.80,progress);
+  const dropRaw=smoothstep(.40,.95,progress);
+  const flyF=smoothstep(2.7,3.45,progress);
+  const shapeF=smoothstep(1.40,2.05,progress)*(1-smoothstep(2.55,3.0,progress));
+  const dropF=dropRaw*(1-smoothstep(1.25,1.75,progress));
+  const bLime=smoothstep(.55,1.05,progress),bPink=smoothstep(1.40,1.95,progress);
+  for(const role of ROLES)curPal[role].copy(palHero[role]).lerp(palLime[role],bLime).lerp(palPink[role],bPink);
+  hemiLight.groundColor.copy(curPal.medium);
+  const entranceT=easeOutCubic(clamp01((time-entranceStart)/2.2));
+  const attractionBoost=lerp(7.5,1,entranceT);
+  const isMouse=Math.abs(mousePos.x)<.99||Math.abs(mousePos.y)<.99;
+  mouseSpeed=isMouse?mouseWorld3D.distanceTo(prevMouseWorld):0;if(mouseSpeed>3)mouseSpeed=3;
+  prevMouseWorld.copy(mouseWorld3D);
+  let damping=.91;damping=lerp(damping,.992,dropF);damping=lerp(damping,.90,shapeF);damping=lerp(damping,.985,flyF);
+  const camZ=camera.position.z;const clusterActive=Math.max(heroF,entranceT<1?1:0);
+
+  for(const b of balls){
+   if(heroF>.01){
+    b.velocity.x+=Math.sin(time*.4+b.id*1.5)*.0004*b.radius*heroF;
+    b.velocity.y+=Math.cos(time*.5+b.id*1.2)*.0004*b.radius*heroF;
+    b.velocity.z+=Math.sin(time*.35+b.id)*.0001*heroF}
+   const cs=params.centerAttractForce*attractionBoost*clusterActive;
+   if(cs>.00001){b.velocity.x+=(0-b.position.x)*cs*.38;b.velocity.y+=(0-b.position.y)*cs*1.85;b.velocity.z+=(0-b.position.z)*cs*1.8}
+   if(dropF>.001)b.velocity.y-=.011*dropF;
+   if(shapeF>.001){const k=.06*shapeF;
+    b.velocity.x+=(b.shapeTarget.x-b.position.x)*k;b.velocity.y+=(b.shapeTarget.y-b.position.y)*k;b.velocity.z+=(b.shapeTarget.z-b.position.z)*k}
+   if(flyF>.001){const st=(b.id*.6180339887)%1;const local=smoothstep(st*.55,st*.55+.45,flyF);
+    b.velocity.z+=.05*local;b.velocity.x+=b.position.x*.006*local;b.velocity.y+=b.position.y*.006*local}
+   if(isMouse){
+    diffVec.subVectors(b.position,mouseWorld3D);const rawDist=diffVec.length();const down=mousePos.isDown;
+    const R=down?params.mouseRepelRadius*1.4:params.mouseRepelRadius;
+    const F=down?params.mouseRepelForce*1.7:params.mouseRepelForce;
+    if(rawDist<R&&rawDist>.0001){
+     const ratio=rawDist/R;const sf=1-(ratio*ratio*(3-2*ratio));
+     const push=sf*F*(1+mouseSpeed*3.2);
+     diffVec.normalize();diffVec.z*=.12;diffVec.normalize();b.velocity.addScaledVector(diffVec,push)}}
+   b.velocity.multiplyScalar(damping);b.position.addScaledVector(b.velocity,1);
+   const c=b.isGlass?curPal.glass:curPal[b.role];
+   b.material.color.copy(c);b.material.emissive.copy(c);
+   b.material.opacity=flyF>.001?1-smoothstep(camZ-2.6,camZ-.3,b.position.z):1;
+   const tv=b.radius*(1-(1-shapeScale)*shapeF);
+   b.visualScale+=(tv-b.visualScale)*.12;b.sphere.scale.setScalar(b.visualScale);
+  }
+
+  const collideScale=.28*(1-.93*shapeF)*(1-flyF);
+  for(let step=0;step<subSteps;step++)for(let i=0;i<balls.length;i++)for(let j=i+1;j<balls.length;j++){
+   const b1=balls[i],b2=balls[j];collideDiff.subVectors(b2.position,b1.position);
+   const minDist=b1.visualScale+b2.visualScale;if(collideDiff.lengthSq()>=minDist*minDist)continue;const dist=collideDiff.length();
+   if(dist<minDist&&dist>.001){
+    const overlap=minDist-dist;collideDiff.multiplyScalar(1/dist);
+    const tm=b1.mass+b2.mass,r1=b2.mass/tm,r2=b1.mass/tm;
+    b1.position.addScaledVector(collideDiff,-overlap*r1*collideScale);
+    b2.position.addScaledVector(collideDiff,overlap*r2*collideScale);
+    relVel.subVectors(b2.velocity,b1.velocity);const van=relVel.dot(collideDiff);
+    if(van<-.0001){const imp=-(1+params.bounciness)*van/(1/b1.mass+1/b2.mass);
+     b1.velocity.addScaledVector(collideDiff,-imp/b1.mass);b2.velocity.addScaledVector(collideDiff,imp/b2.mass)}}}
+
+  const xBound=viewportWidth/2-.2,topY=viewportHeight/2-.05,floorY=-viewportHeight/2+.05,zBound=2;
+  const restitution=.30+.35*dropF;const contain=flyF<.5,zContain=flyF<.02;
+  for(const b of balls){
+   const r=b.visualScale;
+   if(contain){
+    if(b.position.x<-xBound-r){b.position.x=-xBound-r;b.velocity.x*=params.rebound}
+    else if(b.position.x>xBound+r){b.position.x=xBound+r;b.velocity.x*=params.rebound}
+    if(b.position.y-r<floorY){b.position.y=floorY+r;if(b.velocity.y<0)b.velocity.y=-b.velocity.y*restitution;if(dropF>.3){b.velocity.x*=.86;b.velocity.z*=.86}}
+    if(b.position.y+r>topY){b.position.y=topY-r;if(b.velocity.y>0)b.velocity.y*=params.rebound}}
+   if(zContain){
+    if(b.position.z<-zBound){b.position.z=-zBound;b.velocity.z*=params.rebound}
+    else if(b.position.z>zBound){b.position.z=zBound;b.velocity.z*=params.rebound}}
+   deltaPos.copy(b.position).sub(b.meshGroup.position);
+   if(deltaPos.lengthSq()>.000001){rotAxis.set(deltaPos.y,-deltaPos.x,0).normalize();b.meshGroup.rotateOnWorldAxis(rotAxis,(deltaPos.length()/b.radius)*.95)}
+   b.meshGroup.position.copy(b.position);
+  }
+  renderer.render(scene,camera);
+  if(!reported){reported=true;sceneReady=true}
+ };
+ sim();
+
+ let lw=innerWidth,lh=innerHeight,rt=0;const onResize=()=>{if(innerWidth===lw&&Math.abs(innerHeight-lh)<160)return;clearTimeout(rt);rt=setTimeout(()=>{lw=innerWidth;lh=innerHeight;doResize()},150)};const doResize=()=>{camera.aspect=W()/H();camera.updateProjectionMatrix();renderer.setSize(W(),H());updateFrustumBounds();assignHeartTargets()};
+ addEventListener('resize',onResize);const ro={disconnect(){removeEventListener('resize',onResize)}};
+ 
+}
+buildScene('#2F69FF');
+
+
+try{buildScene('#019325')}catch(e){console.warn('WebGL unavailable',e)}
+const gbg=document.getElementById('gbg');let pg=0,stage=0;
+const target=()=>{const t=document.querySelector('.tab.on');if(!t||t.id!=='home')return 0;const m=document.documentElement.scrollHeight-innerHeight;return m>50?Math.min(3,3*scrollY/m):0};
+(function loop(){pg+=(target()-pg)*.08;control.progress=pg;const s=pg>1.55?2:pg>.7?1:0;if(s!==stage){stage=s;gbg.className='s'+s}requestAnimationFrame(loop)})();
+const pre=document.getElementById('pre'),start=()=>{control.started=true};
+if(!pre||pre.classList.contains('done'))start();else{new MutationObserver((_,o)=>{if(pre.classList.contains('done')){start();o.disconnect()}}).observe(pre,{attributes:true});setTimeout(start,9000)}
+</script>
+<script>(function(){const h=document.getElementById('cdh');if(!h)return;const P='<div class="cdw"><b>⏰ Camp starts in</b><div class="cdg"><div><i>--</i><small>Days</small></div><div><i>--</i><small>Hours</small></div><div><i>--</i><small>Mins</small></div><div><i>--</i><small>Secs</small></div></div><small style="display:block;margin-top:8px;opacity:.85">Camp date to be announced — the countdown starts once it is set</small></div>';const f=()=>{if(!h.innerHTML.trim()){h.innerHTML=P}};f();new MutationObserver(f).observe(h,{childList:true})})();</script><script>(function(){const s=document.getElementById('cl'),a=document.getElementById('dets'),b=document.getElementById('dets2');if(!s)return;const c=()=>{if(a)a.innerHTML=s.innerHTML;if(b)b.innerHTML=s.innerHTML};c();new MutationObserver(c).observe(s,{childList:true,subtree:true})})();</script>
+<script id="reg-polish-js">
+(function(){
+"use strict";
+var Q=function(x){return document.querySelector(x)},QA=function(x){return Array.prototype.slice.call(document.querySelectorAll(x))};
+var FIELDS='#n,#m,#a,#fam [data-fm="n"],#fam [data-fm="a"],#fam [data-fm="p"]';
+var SUMMARY="Please fix the highlighted fields.",DK="ml_draft_v1",uid=0;
+var editing=function(){try{return !!EDIT_ID}catch(e){return false}};
+var ticketOn=function(){var t=Q("#ticket");return !!t&&t.style.display==="block"};
+
+/* ---------- 1. per-field validation ---------- */
+function kind(el){if(el.id==="n"||el.dataset.fm==="n")return"name";if(el.id==="m")return"mobile";if(el.id==="a"||el.dataset.fm==="a")return"age";if(el.dataset.fm==="p")return"phone";return""}
+function check(el){var v=el.value.trim(),k=kind(el),fam=!!el.closest("#fam");
+ if(k==="name"){if(!v)return fam?"Enter this person’s name, or remove this card.":"Please enter your full name.";if(!NAMEOK(v))return"Use letters only (at least 2), with no numbers or links."}
+ if(k==="mobile"){if(!v)return"Please enter your 10-digit mobile number.";if(!/^[6-9]\d{9}$/.test(v))return"Mobile number must be 10 digits and start with 6, 7, 8 or 9."}
+ if(k==="age"){if(!v)return fam?"Enter this person’s age.":"Please enter your age.";var a=+v;if(!(a>=1&&a<=110))return"Age must be between 1 and 110."}
+ if(k==="phone"&&v&&!/^[6-9]\d{9}$/.test(v))return"Enter a 10-digit number, or leave this empty.";
+ return""}
+function slot(el){var n=el.nextElementSibling;if(!n||!n.classList.contains("fe")){n=document.createElement("div");n.className="fe";n.id="fe"+(++uid);n.setAttribute("aria-live","polite");n.hidden=true;el.insertAdjacentElement("afterend",n)}return n}
+function show(el,msg,type){var s=slot(el);
+ if(!msg){s.hidden=true;s.textContent="";el.classList.remove("bad","warn");el.removeAttribute("aria-invalid");el.removeAttribute("aria-describedby");return}
+ s.hidden=false;s.className="fe"+(type==="w"?" w":"");s.textContent=msg;el.setAttribute("aria-describedby",s.id);
+ el.classList.toggle("bad",type!=="w");el.classList.toggle("warn",type==="w");
+ if(type==="w")el.removeAttribute("aria-invalid");else el.setAttribute("aria-invalid","true")}
+
+/* ---------- 2. duplicate warnings ---------- */
+function oldKeys(){var old=[];try{old=regsGet()}catch(e){}
+ if(editing()){try{var pv=tkGet();if(pv)old=old.filter(function(k){return !(pv.people||[]).map(function(x){return nk(x.n,pv.m)}).includes(k)})}catch(e){}}
+ return old}
+function dupPass(){var m=Q("#m").value.trim(),mOK=/^[6-9]\d{9}$/.test(m),old=oldKeys(),seen={},first=null;
+ QA('#n,#fam [data-fm="n"]').forEach(function(el,i){
+  if(el.classList.contains("bad"))return;
+  var v=el.value.trim(),msg="";
+  if(v&&NAMEOK(v)){var key=nk(v,m),nm=key.split("|")[0];
+   if(seen[nm]!==undefined)msg="Same name as Customer "+(seen[nm]+1)+". Please check the names.";
+   else if(mOK&&old.includes(key))msg="Already registered with this mobile number. To change details, use “Edit my registration” on your ticket.";
+   if(seen[nm]===undefined)seen[nm]=i}
+  if(msg){show(el,msg,"w");first=first||el}
+  else if(el.classList.contains("warn"))show(el,"")});
+ return first}
+
+/* ---------- show errors: on leaving a field, while fixing one, and on submit ---------- */
+function paint(el,force){if(!el.dataset.t&&!force)return;var m=check(el);show(el,m,"e");if(!m)dupPass()}
+function validateAll(){var first=null;
+ QA(FIELDS).forEach(function(el){el.dataset.t="1";var m=check(el);if(m){show(el,m,"e");first=first||el}else if(el.classList.contains("bad"))show(el,"")});
+ var d=dupPass();return first||d}
+document.addEventListener("focusout",function(e){var el=e.target;if(el.matches&&el.matches(FIELDS)){el.dataset.t="1";paint(el,true)}});
+document.addEventListener("input",function(e){var el=e.target;if(!el.matches||!el.closest("#form"))return;
+ if(el.matches(FIELDS)){if(el.dataset.t||el.classList.contains("bad"))paint(el,true);if(el.matches('#n,#m,#fam [data-fm="n"]'))dupPass();
+  var er=Q("#err");if(er&&er.textContent===SUMMARY&&!Q("#form .bad,#form .warn"))er.textContent=""}
+ draftSave();prog()});
+document.addEventListener("change",function(e){if(e.target.closest&&e.target.closest("#form")){draftSave();prog()}});
+
+/* wrap the real submit: field errors first, then the original logic */
+var realSubmit=window.submitReg;
+window.submitReg=function(){var er=Q("#err");
+ if(!(Q("#hp_site")||{}).value){var bad=validateAll();
+  if(bad){er.textContent=SUMMARY;bad.focus({preventScroll:true});bad.scrollIntoView({block:"center",behavior:"smooth"});prog();return}}
+ er.textContent="";return realSubmit.apply(this,arguments)};
+/* server says someone is already registered -> point at the right name field */
+var errEl=Q("#err");if(errEl)new MutationObserver(function(){var t=errEl.textContent.toLowerCase();
+ if(t.indexOf("already registered with this mobile")<0)return;var hit=null;
+ QA('#n,#fam [data-fm="n"]').forEach(function(el){var v=el.value.trim().toLowerCase();
+  if(v&&t.indexOf(v)>-1){show(el,"Already registered with this mobile number. To change details, use “Edit my registration” on your ticket.","w");hit=hit||el}});
+ if(hit){errEl.textContent=SUMMARY;hit.scrollIntoView({block:"center",behavior:"smooth"})}}).observe(errEl,{childList:true,characterData:true,subtree:true});
+
+/* ---------- 3. save what people have typed ---------- */
+var drb=document.createElement("div");drb.className="drb";drb.hidden=true;
+drb.innerHTML='<span></span><button type="button">Clear draft</button>';
+var eb=Q("#editbar");if(eb)eb.insertAdjacentElement("beforebegin",drb);
+var drTxt=drb.firstChild,tmr;
+function note(t){drTxt.textContent=t;drb.hidden=false}
+function snap(){try{famSnap()}catch(e){}return{n:Q("#n").value,m:Q("#m").value,a:Q("#a").value,g:Q("#g").value,f:Q("#f").value,s:Q("#s").value,fam:(FAM||[]).map(function(p){return{n:p.n,a:p.a,g:p.g,p:p.p,f:p.f}}),t:Date.now()}}
+function draftSave(){clearTimeout(tmr);tmr=setTimeout(function(){if(editing()||ticketOn())return;var d=snap();
+ try{if(!d.n&&!d.m&&!d.a&&!d.fam.length){localStorage.removeItem(DK);drb.hidden=true}else{localStorage.setItem(DK,JSON.stringify(d));note("✓ Draft saved on this device")}}catch(e){}},350)}
+function draftClear(){clearTimeout(tmr);try{localStorage.removeItem(DK)}catch(e){}drb.hidden=true}
+function setSel(el,v){if(v&&QA("#"+el.id+" option").some(function(o){return o.value===v||o.text===v}))el.value=v}
+function restore(){var d=null;try{d=JSON.parse(localStorage.getItem(DK)||"null")}catch(e){}
+ if(!d||editing()||tkGet())return;
+ if(Date.now()-d.t>7*864e5){draftClear();return}
+ Q("#n").value=d.n||"";Q("#m").value=d.m||"";Q("#a").value=d.a||"";setSel(Q("#g"),d.g);setSel(Q("#f"),d.f);setSel(Q("#s"),d.s);
+ FAM=(d.fam||[]).slice(0,MAXFAM).map(function(p){return{n:p.n||"",a:p.a||"",g:p.g||"Male",p:p.p||"",f:p.f||""}});famDraw();
+ if(!T0)T0=d.t;note("Draft restored — we saved what you typed.")}
+drb.querySelector("button").addEventListener("click",function(){
+ ["#n","#m","#a"].forEach(function(s){Q(s).value=""});Q("#g").selectedIndex=0;Q("#f").selectedIndex=0;
+ FAM=[];famDraw();QA(FIELDS+",#g,#f").forEach(function(el){delete el.dataset.t;show(el,"")});
+ Q("#err").textContent="";draftClear();prog()});
+
+/* ---------- 4. progress strip: Details > Tests > Ticket ---------- */
+function detailsOK(){return QA(FIELDS).every(function(el){return !check(el)})}
+function prog(){var r=Q("#rps");if(!r)return;var st=r.querySelectorAll(".rs"),ln=r.querySelectorAll(".rl"),
+ done=[detailsOK(),(typeof sel!=="undefined"&&sel.length>0),false];
+ if(ticketOn())done=[true,true,true];
+ var cur=done.indexOf(false);
+ st.forEach(function(el,i){el.classList.toggle("done",done[i]);el.classList.toggle("cur",i===cur);
+  el.removeAttribute("aria-current");if(i===cur)el.setAttribute("aria-current","step");
+  el.querySelector("i").textContent=done[i]?"✓":String(i+1)});
+ ln[0].classList.toggle("on",done[0]);ln[1].classList.toggle("on",done[1])}
+document.addEventListener("click",function(){setTimeout(prog,0)});
+
+var showT=window.showTicket;window.showTicket=function(o){var r=showT.apply(this,arguments);draftClear();prog();return r};
+var newR=window.newReg;window.newReg=function(){var r=newR.apply(this,arguments);draftClear();
+ QA(FIELDS).forEach(function(el){delete el.dataset.t;show(el,"")});Q("#err").textContent="";prog();return r};
+var goR=window.go;window.go=function(){var r=goR.apply(this,arguments);setTimeout(prog,0);return r};
+
+restore();prog();addEventListener("load",prog);
 })();
 </script>
 </body></html>
