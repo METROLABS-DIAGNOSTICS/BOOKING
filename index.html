@@ -1091,7 +1091,7 @@ window.submitReg=async function(){
 var CANC="Cancelled";
 window.admRegs=async function(){$("#adm").innerHTML="<h2>Pre-registered customers</h2><p class='note'>Loading…</p>";
  try{const r=await post({action:"list",password:AP});if(!r.ok)return admOut();
-  CU=(r.rows||[]).map(x=>({t:x[0],gid:x[1],n:x[2],m:x[3],a:x[4],g:x[5],f:x[6],s:x[7],it:x[8],tot:x[9],cb:x[10],rel:x[11]||"Self",st:ST.includes(x[12])||x[12]==CANC?x[12]:"Registered",pid:x[13]||"",ph:x[14]||"",pay:x[15]||"",ref:x[16]||""}));CUF="All";CUQ="";cuShell()}
+  CU=(r.rows||[]).filter(x=>!archPids().includes(x[13]||"")).map(x=>({t:x[0],gid:x[1],n:x[2],m:x[3],a:x[4],g:x[5],f:x[6],s:x[7],it:x[8],tot:x[9],cb:x[10],rel:x[11]||"Self",st:ST.includes(x[12])||x[12]==CANC?x[12]:"Registered",pid:x[13]||"",ph:x[14]||"",pay:x[15]||"",ref:x[16]||""}));CUF="All";CUQ="";cuShell()}
  catch(e){$("#adm").innerHTML="<h2>Pre-registered customers</h2><p class='note' style='color:#c0392b'>Could not reach the server.</p><button class='sub' onclick='admDraw()'>Back</button>"}};
 window.cuList=function(){const q=CUQ.trim().toLowerCase(),cnt={All:CU.filter(c=>c.st!=CANC).length};
  ST.concat([CANC]).forEach(x=>cnt[x]=CU.filter(c=>c.st==x).length);
@@ -1166,7 +1166,7 @@ async function admRegs(){$("#adm").innerHTML="<h2>Pre-registered customers</h2><
  try{const r=await post({action:"list",password:AP});if(!r.ok)return admOut();
   CU=(r.rows||[]).map(x=>({t:x[0],gid:x[1],n:x[2],m:x[3],a:x[4],g:x[5],f:x[6],s:x[7],it:x[8],tot:x[9],cb:x[10],rel:x[11]||"Self",st:ST.includes(x[12])?x[12]:"Registered",pid:x[13]||"",ph:x[14]||""}));CUF="All";CUQ="";cuShell()}
  catch(e){$("#adm").innerHTML="<h2>Pre-registered customers</h2><p class='note' style='color:#c0392b'>Could not reach the server.</p><button class='sub' onclick='admDraw()'>Back</button>"}}
-function cuShell(){$("#adm").innerHTML=`<h2>Pre-registered customers</h2><div class="row"><button class="sub" style="margin:0 0 10px" onclick="admDraw()">‹ Editor</button><button class="sub" style="margin:0 0 10px;background:#fff;color:var(--g);border:1.5px solid var(--g)" onclick="admRegs()">Refresh</button></div><button class="sub" style="margin:0 0 10px;background:#fff;color:var(--g);border:1.5px solid var(--g)" onclick="admCsv()">Download CSV</button><div class="cusr"><input id="cuq" placeholder="Search name or mobile" oninput="CUQ=this.value;cuList()"></div><div class="cutabs" id="cut"></div><div id="cul"></div>`;cuList()}
+function cuShell(){$("#adm").innerHTML=`<h2>Pre-registered customers</h2><div class="row"><button class="sub" style="margin:0 0 10px" onclick="admDraw()">‹ Editor</button><button class="sub" style="margin:0 0 10px;background:#fff;color:var(--g);border:1.5px solid var(--g)" onclick="admRegs()">Refresh</button></div><button class="sub" style="margin:0 0 10px;background:#fff;color:var(--g);border:1.5px solid var(--g)" onclick="admCsv()">Download CSV</button><button class="sub" style="margin:0 0 10px" onclick="admArchive()">Archive this camp & start fresh</button><div id="arch"></div><div class="cusr"><input id="cuq" placeholder="Search name or mobile" oninput="CUQ=this.value;cuList()"></div><div class="cutabs" id="cut"></div><div id="cul"></div>`;cuList();archDraw()}
 function cuList(){const q=CUQ.trim().toLowerCase(),cnt={All:CU.length};ST.forEach(x=>cnt[x]=CU.filter(c=>c.st==x).length);
  $("#cut").innerHTML=["All",...ST].map(x=>`<button class="${CUF==x?"on":""}" onclick="CUF='${x}';cuList()">${x} (${cnt[x]})</button>`).join("");
  const prim={},gs={};CU.forEach(x=>{if(x.rel!="Family")prim[x.gid]=x;gs[x.gid]=(gs[x.gid]||0)+1});
@@ -1178,6 +1178,16 @@ async function setSt(pid,j){const x=CU.find(c=>c.pid==pid);if(!x||x.st==ST[j])re
 function admCsv(){const H=["Time","Ticket ID","Name","Mobile","Age","Gender","Free test","Slot","Selected tests","Total","Cashback eligible","Relation","Status","Person ID","Own phone"],q=v=>'"'+String(v==null?"":v).replace(/"/g,'""')+'"';
  const rows=CU.map(x=>[x.t,x.gid,x.n,x.m,x.a,x.g,x.f,x.s,x.it,x.tot,x.cb,x.rel,x.st,x.pid,x.ph]);
  const csv=[H,...rows].map(r=>r.map(q).join(",")).join("\n"),a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+csv],{type:"text/csv"}));a.download="camp-registrations.csv";a.click()}
+
+function archPids(){try{return JSON.parse(localStorage.getItem("ml_arch_pids")||"[]")}catch(e){return[]}}
+function archAll(){try{return JSON.parse(localStorage.getItem("ml_archives")||"[]")}catch(e){return[]}}
+function admArchive(){if(!CU.length)return toast("No customers to archive");const name=(C.camp.venue||"Camp")+" — "+(C.camp.date||"");if(!confirm("Archive "+CU.length+" customers as \""+name+"\" and start fresh for the next camp?"))return;
+ const all=archAll();all.push({name:name,archivedAt:new Date().toISOString(),rows:CU});localStorage.setItem("ml_archives",JSON.stringify(all));
+ localStorage.setItem("ml_arch_pids",JSON.stringify([...archPids(),...CU.map(x=>x.pid)]));
+ admCsv();CU=[];cuShell();toast("Archived: "+name)}
+function archDraw(){const e=document.getElementById("arch");if(!e)return;const all=archAll();e.innerHTML=all.length?"<h3 class='ah'>Past camps</h3>"+all.map((a,i)=>"<div class='cu'><b>"+esc(a.name)+"</b><div class='cu-m'>"+a.rows.length+" customers</div><button class='cuo' onclick='archCsv("+i+")'>Download this camp CSV</button></div>").join(""):""}
+function archCsv(i){const a=archAll()[i];if(!a)return;const H=["Time","Ticket ID","Name","Mobile","Age","Gender","Free test","Slot","Selected tests","Total","Offer eligible","Relation","Status","Person ID","Own phone"],q=v=>'"'+String(v==null?"":v).replace(/"/g,'""')+'"';
+ const csv=[H,...a.rows.map(x=>[x.t,x.gid,x.n,x.m,x.a,x.g,x.f,x.s,x.it,x.tot,x.cb,x.rel,x.st,x.pid,x.ph])].map(r=>r.map(q).join(",")).join("\n"),l=document.createElement("a");l.href=URL.createObjectURL(new Blob(["\ufeff"+csv],{type:"text/csv"}));l.download=a.name.replace(/[^a-z0-9]+/gi,"-")+".csv";l.click()}
 
 /* ---------- boot ---------- */
 addEventListener("scroll",()=>$("#top").classList.toggle("sc",scrollY>8),{passive:true});
