@@ -744,7 +744,7 @@ input.warn,select.warn,textarea.warn{border-color:#d99a00!important;background:#
 <div id="form"><div class="eb"><i></i>Chapter 02 — Register</div><h2 style="margin-top:14px">Register for the Camp</h2><p class="note" style="margin:-6px 0 6px">Registration cost ₹0/-. Takes less than a minute. You can add your family members too.</p>
  <div id="editbar"></div><div class="pcard"><div class="ph0"><b>Customer 1</b><span>You</span></div>
  <label>Full name</label><input id="n" autocomplete="name" maxlength="60" placeholder="Your name">
- <label>Mobile number (WhatsApp)</label><input id="m" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit mobile number">
+ <label>Mobile number (WhatsApp)</label><input id="m" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit mobile number"><p class="note" id="mchk" style="margin:6px 0 0"></p>
  <div class="row"><div><label>Age</label><input id="a" type="number" min="1" max="110" placeholder="Age"></div><div><label>Gender</label><select id="g"><option>Male</option><option>Female</option><option>Other</option></select></div></div>
  <label>Your free test (pick any one)</label><select id="f"></select></div>
  <div id="fam"></div>
@@ -1832,4 +1832,15 @@ var goR=window.go;window.go=function(){var r=goR.apply(this,arguments);setTimeou
 restore();prog();addEventListener("load",prog);
 })();
 </script>
-</body></html>
+<script>(function(){const m=document.getElementById('m'),o=document.getElementById('mchk');if(!m||!o)return;let orig=null;
+async function chk(){const v=m.value.replace(/\D/g,'').slice(-10);if(v.length<10){o.textContent='';return}
+ o.textContent='Checking this number…';
+ try{let r=await postT({action:'checkMobile',m:v},12000);
+  if(!r||r.ok===undefined||r.error){try{r=await postT({action:'homestatus',m:v},12000)}catch(e){}}
+  const used=!!(r&&(r.registered||r.offerUsed||r.status));
+  if(orig===null)orig=C.cashback.amount;
+  if(used){C.cashback.amount=0;o.style.color='#c0392b';o.textContent='This number is already registered. The first-time offer has already been used for this number.'}
+  else{C.cashback.amount=orig;o.style.color='var(--g1)';o.textContent='New number. First-time offer is available for this number.'}
+  if(typeof sync==='function')sync();
+ }catch(e){o.textContent='Could not check this number right now. We will verify it when you register.'}}
+m.addEventListener('blur',chk);m.addEventListener('change',chk);})();</script></body></html>
