@@ -1095,7 +1095,7 @@ window.admRegs=async function(){$("#adm").innerHTML="<h2>Pre-registered customer
  catch(e){$("#adm").innerHTML="<h2>Pre-registered customers</h2><p class='note' style='color:#c0392b'>Could not reach the server.</p><button class='sub' onclick='admDraw()'>Back</button>"}};
 window.cuList=function(){const q=CUQ.trim().toLowerCase(),cnt={All:CU.filter(c=>c.st!=CANC).length};
  ST.concat([CANC]).forEach(x=>cnt[x]=CU.filter(c=>c.st==x).length);
- $("#cut").innerHTML=["All",...ST,CANC].map(x=>`<button class="${CUF==x?"on":""}" onclick="CUF='${x}';cuList()">${x} (${cnt[x]})</button>`).join("");
+ $("#cut").innerHTML=["All",...ST].map(x=>`<button class="${CUF==x?"on":""}" onclick="CUF='${x}';cuList()">${x} (${cnt[x]})</button>`).join("")+`<button class="${CUF==CANC?"on":""}" title="Cancelled" onclick="CUF=CUF==CANC?'All':CANC;cuList()">⋮</button>`;
  const prim={},gs={};CU.forEach(x=>{if(x.rel!="Family")prim[x.gid]=x;if(x.st!=CANC)gs[x.gid]=(gs[x.gid]||0)+1});
  const L=CU.filter(x=>(CUF=="All"?x.st!=CANC:x.st==CUF)&&(!q||(x.n+" "+x.m+" "+x.ph).toLowerCase().includes(q))).slice().reverse();
  $("#cul").innerHTML=L.length?L.map(x=>{const i=ST.indexOf(x.st),cx=x.st==CANC,p=prim[x.gid],pid=esc(x.pid),fam=x.rel=="Family"?`<div class="cu-f">Family member of ${esc(p?p.n:"—")}</div>`:(gs[x.gid]>1?`<div class="cu-f">+${gs[x.gid]-1} family member${gs[x.gid]>2?"s":""}</div>`:"");
