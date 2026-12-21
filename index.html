@@ -841,13 +841,13 @@ const FAST0="No fasting needed",FAST1="Fasting 10–12 hours (water is fine)",FA
 function infoObj(p){const dd=p.kind=="Package"?{fast:FAST1,sample:"Blood"}:{fast:FAST0,sample:"Blood"};return {...dd,...(TINFO[p.name]||{}),...(p.fast?{fast:p.fast}:{}),...(p.sample?{sample:p.sample}:{}),...(p.tat?{tat:p.tat}:{})}}
 function info(p){const i=infoObj(p),r=[];if(i.fast)r.push("🍽 "+esc(i.fast));if(i.sample)r.push("🧪 Sample: "+esc(i.sample));if(i.tat)r.push("⏱ Report: "+esc(i.tat));return r.length?`<div class="inf">${r.map(x=>"<span>"+x+"</span>").join("")}</div>`:""}
 const selF=(l,p,v,opts)=>{const o=!v||opts.includes(v)?opts:[...opts,v];return `<div><label>${l}</label><select data-p="${p}" data-t="">${o.map(x=>`<option${x==v?" selected":""}>${esc(x)}</option>`).join("")}</select></div>`};
-const EDIT=["mode","name","phone","wa","email","address","maps","camp","cashback","slots","freeTests","packages","tests","special","reviewLink","waMsg","hero","partners","why","upi"];
+const EDIT=["mode","name","phone","wa","email","address","maps","camp","cashback","slots","freeTests","packages","tests","special","reviewLink","waMsg","hero","archives","archPids","partners","why","upi"];
 const $=s=>document.querySelector(s),R=n=>"₹"+n+"/-",esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])),
 ic={cart:'<circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M3 4h2.5l2.4 11h10.2L20 7H6.5"/>',home:'<path d="M3 11l9-8 9 8v10H3z"/>',tests:'<path d="M9 3h6M10 3v6l-5 9a2 2 0 002 3h10a2 2 0 002-3l-5-9V3"/>',reg:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>',contact:'<path d="M5 3h4l2 5-2.5 1.5a11 11 0 006 6L16 13l5 2v4a2 2 0 01-2 2A16 16 0 013 5a2 2 0 012-2z"/>'};
 let items={},pk=[],tk=[],sel=[],cur="home";
 try{sel=JSON.parse(localStorage.getItem("ml_sel")||"[]")}catch(e){}
 function build(){items={};C.packages.forEach(p=>items["p"+p.id]={...p,kind:"Package"});C.tests.forEach((t,i)=>items["t"+i]={...t,kind:"Test"});pk=C.packages.map(p=>"p"+p.id);tk=C.tests.map((t,i)=>"t"+i);sel=sel.filter(k=>items[k])}
-function applyCfg(c){if(!c||typeof c!=="object")return;EDIT.forEach(k=>{const v=c[k];if(v===undefined)return;if(["slots","freeTests","packages","tests","special","partners","why"].includes(k)){if(Array.isArray(v))C[k]=v}else if(k=="camp"||k=="cashback"||k=="hero"||k=="upi"){if(v&&typeof v=="object")C[k]={...C[k],...v}}else C[k]=v})}
+function applyCfg(c){if(!c||typeof c!=="object")return;EDIT.forEach(k=>{const v=c[k];if(v===undefined)return;if(["slots","freeTests","packages","tests","special","partners","why","archives","archPids"].includes(k)){if(Array.isArray(v))C[k]=v}else if(k=="camp"||k=="cashback"||k=="hero"||k=="upi"){if(v&&typeof v=="object")C[k]={...C[k],...v}}else C[k]=v})}
 try{applyCfg(JSON.parse(localStorage.getItem("ml_cfg")||"null"))}catch(e){}
 build();
 const card=k=>{const p=items[k],pg=p.kind=="Package",s=pg?(p.list||[]).slice(0,3).join(", "):p.desc||"";
@@ -1179,12 +1179,13 @@ function admCsv(){const H=["Time","Ticket ID","Name","Mobile","Age","Gender","Fr
  const rows=CU.map(x=>[x.t,x.gid,x.n,x.m,x.a,x.g,x.f,x.s,x.it,x.tot,x.cb,x.rel,x.st,x.pid,x.ph]);
  const csv=[H,...rows].map(r=>r.map(q).join(",")).join("\n"),a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+csv],{type:"text/csv"}));a.download="camp-registrations.csv";a.click()}
 
-function archPids(){try{return JSON.parse(localStorage.getItem("ml_arch_pids")||"[]")}catch(e){return[]}}
-function archAll(){try{return JSON.parse(localStorage.getItem("ml_archives")||"[]")}catch(e){return[]}}
+function archPids(){try{return [...new Set([...(C.archPids||[]),...JSON.parse(localStorage.getItem("ml_arch_pids")||"[]")])]}catch(e){return C.archPids||[]}}
+function archAll(){try{const l=JSON.parse(localStorage.getItem("ml_archives")||"[]"),c=C.archives||[];const seen=new Set(),out=[];[...c,...l].forEach(a=>{const k=a.name+"|"+a.archivedAt;if(!seen.has(k)){seen.add(k);out.push(a)}});return out}catch(e){return C.archives||[]}}
+async function archCloud(){try{const D=JSON.parse(JSON.stringify(C));D.archives=archAll();D.archPids=archPids();await post({action:"save",password:AP,config:D});C.archives=D.archives;C.archPids=D.archPids;toast("Archive saved to cloud ✓")}catch(e){toast("Archive saved on this device; cloud save failed")}}
 function admArchive(){if(!CU.length)return toast("No customers to archive");const name=(C.camp.venue||"Camp")+" — "+(C.camp.date||"");if(!confirm("Archive "+CU.length+" customers as \""+name+"\" and start fresh for the next camp?"))return;
  const all=archAll();all.push({name:name,archivedAt:new Date().toISOString(),rows:CU});localStorage.setItem("ml_archives",JSON.stringify(all));
  localStorage.setItem("ml_arch_pids",JSON.stringify([...archPids(),...CU.map(x=>x.pid)]));
- admCsv();CU=[];cuShell();toast("Archived: "+name)}
+ admCsv();CU=[];archCloud();cuShell();toast("Archived: "+name)}
 function archDraw(){const e=document.getElementById("arch");if(!e)return;const all=archAll();e.innerHTML=all.length?"<h3 class='ah'>Past camps</h3>"+all.map((a,i)=>"<div class='cu'><b>"+esc(a.name)+"</b><div class='cu-m'>"+a.rows.length+" customers</div><button class='cuo' onclick='archCsv("+i+")'>Download this camp CSV</button></div>").join(""):""}
 function archCsv(i){const a=archAll()[i];if(!a)return;const H=["Time","Ticket ID","Name","Mobile","Age","Gender","Free test","Slot","Selected tests","Total","Offer eligible","Relation","Status","Person ID","Own phone"],q=v=>'"'+String(v==null?"":v).replace(/"/g,'""')+'"';
  const csv=[H,...a.rows.map(x=>[x.t,x.gid,x.n,x.m,x.a,x.g,x.f,x.s,x.it,x.tot,x.cb,x.rel,x.st,x.pid,x.ph])].map(r=>r.map(q).join(",")).join("\n"),l=document.createElement("a");l.href=URL.createObjectURL(new Blob(["\ufeff"+csv],{type:"text/csv"}));l.download=a.name.replace(/[^a-z0-9]+/gi,"-")+".csv";l.click()}
@@ -1195,7 +1196,7 @@ async function admArchiveSplit(){const keep=CU.filter(x=>x.gid=="ML-Y9V2P"),oper
  const all=archAll();all.push({name:"Opera Apartment Camp",archivedAt:new Date().toISOString(),rows:opera},{name:"Ruby Grand Camp",archivedAt:new Date().toISOString(),rows:ruby});
  localStorage.setItem("ml_archives",JSON.stringify(all));
  localStorage.setItem("ml_arch_pids",JSON.stringify([...archPids(),...opera.map(x=>x.pid),...ruby.map(x=>x.pid)]));
- CU=keep;CUF=CANC;cuShell();toast("Archived Opera ("+opera.length+") + Ruby Grand ("+ruby.length+")")}
+ CU=keep;CUF=CANC;await archCloud();cuShell();toast("Archived Opera ("+opera.length+") + Ruby Grand ("+ruby.length+")")}
 
 /* ---------- boot ---------- */
 addEventListener("scroll",()=>$("#top").classList.toggle("sc",scrollY>8),{passive:true});
