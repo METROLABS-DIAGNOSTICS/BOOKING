@@ -887,6 +887,8 @@ function applyMode(){
  const eb=document.querySelector(".ht .eb");if(eb)eb.innerHTML="<i></i>Health Tests & Home Collection";
  const hs=document.querySelector(".hs");if(hs)hs.textContent="Health packages, individual tests and free home collection, from a lab that treats every sample with care.";
  const cl=document.querySelector("#cl");if(cl){cl.querySelectorAll(".ct").forEach(e=>{const b=e.querySelector("b");if(b&&/^(Date|Time|Venue)$/.test(b.textContent))e.style.display="none"})}
+ document.querySelectorAll("body *").forEach(e=>{if(e.children.length||e.closest("#adm"))return;const t=e.textContent||"";if(/camp/i.test(t))e.textContent=t.replace(/camp/gi,"health check")});
+ document.querySelectorAll(".ct,.dets *,#dets *,#dets2 *").forEach(e=>{const t=e.textContent||"";if(/RUBY GRAND|20 Dec 2026|06\.30|Valid before/i.test(t)&&e.children.length<3)e.style.display="none"});
 }
 const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add("in")),{threshold:.1});document.querySelectorAll(".rv").forEach(e=>io.observe(e));
 function go(t,keep){cur=t;document.querySelectorAll(".tab").forEach(e=>e.classList.toggle("on",e.id==t));document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.t==t));$("#res").style.display="none";$("#q").value="";$("#main").style.display="";if(!keep)scrollTo({top:0,behavior:"smooth"});$("#bar").style.display=(t=="reg"||t=="admin"||t=="cart")?"none":""}
