@@ -884,7 +884,7 @@ function applyMode(){
  const walk=n=>{n.childNodes.forEach(c=>{if(c.nodeType==3){let t=c.nodeValue;map.forEach(m=>{t=t.split(m[0]).join(m[1])});if(t!==c.nodeValue)c.nodeValue=t}else if(c.nodeType==1&&!/SCRIPT|STYLE|TEXTAREA/.test(c.tagName)&&c.id!="adm")walk(c)})};
  walk(document.body);
  document.querySelectorAll(".bn2,.cdw").forEach(e=>e.style.display="none");
- const cb=document.querySelector(".cb");if(cb){const h=cb.querySelector("h2");if(h)h.innerHTML="<small>FLAT</small> ₹"+C.cashback.amount+"/- OFFER";const pp=cb.querySelector("p");if(pp)pp.textContent="First-time booking offer on a minimum test amount of ₹"+C.cashback.minBill+"/-. Registration cost ₹0/-."}
+ C.cashback.minBill=500;const cb=document.querySelector(".cb");if(cb){const h=cb.querySelector("h2");if(h)h.innerHTML="<small>FLAT</small> ₹"+C.cashback.amount+"/- OFFER";const pp=cb.querySelector("p");if(pp)pp.textContent="First-time booking offer on a minimum test amount of ₹"+C.cashback.minBill+"/-. Registration cost ₹0/-."}
  const eb=document.querySelector(".ht .eb");if(eb)eb.innerHTML="<i></i>Health Tests & Home Collection";
  const hs=document.querySelector(".hs");if(hs)hs.textContent="Health packages, individual tests and free home collection, from a lab that treats every sample with care.";
  const cl=document.querySelector("#cl");if(cl){cl.querySelectorAll(".ct").forEach(e=>{const b=e.querySelector("b");if(b&&/^(Date|Time|Venue)$/.test(b.textContent))e.style.display="none"})}
