@@ -676,7 +676,7 @@ input.warn,select.warn,textarea.warn{border-color:#d99a00!important;background:#
 #rps .rl:after{content:"";position:absolute;inset:0;background:var(--g);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--out)}#rps .rl.on:after{transform:scaleX(1)}
 @media(max-width:400px){#rps{padding:10px 12px}#rps .rs small{display:none}#rps .rl{margin:0 6px}}
 </style>
-</head>
+<style>body.normal-mode .cdw,body.normal-mode .bn2{display:none!important}</style></head>
 <body class="lock">
 <div id="gbg"></div><canvas id="gl" aria-hidden="true"></canvas><div id="vig"></div><div id="grain"></div>
 <div id="pre"><div class="pi"><img class="plogo" src="logo.webp" alt="METROLABS Healthcare Diagnostics"><div class="pb"><i id="pf"></i></div><small>Preparing the lab</small></div></div>
@@ -808,6 +808,7 @@ input.warn,select.warn,textarea.warn{border-color:#d99a00!important;background:#
 const API="https://script.google.com/macros/s/AKfycbw8tnuP40E6tbDQVfDATXXQNTmToR_xwt1A19WzSfIccyDkoDQ_jhCjycVQewrmd6TaiQ/exec"; /* PASTE your Google Apps Script Web App URL here (see SETUP.md). Empty = preview mode: page works, nothing is saved. */
 /* ============ DEFAULT DETAILS (the admin panel overrides these for everyone once you save) ============ */
 const C={
+ mode:"normal", /* normal = general lab website (default) | camp = camp mode, switched in Staff login */
  name:"METROLABS",
  phone:"7092200140", wa:"917092200140", email:"metrolabsdiagnostics@gmail.com",
  address:"Plot No. 68, Lydia School Rd, Krishna Nager Main Road, Near Mappedu Junction, Chennai – 600126",
@@ -840,7 +841,7 @@ const FAST0="No fasting needed",FAST1="Fasting 10–12 hours (water is fine)",FA
 function infoObj(p){const dd=p.kind=="Package"?{fast:FAST1,sample:"Blood"}:{fast:FAST0,sample:"Blood"};return {...dd,...(TINFO[p.name]||{}),...(p.fast?{fast:p.fast}:{}),...(p.sample?{sample:p.sample}:{}),...(p.tat?{tat:p.tat}:{})}}
 function info(p){const i=infoObj(p),r=[];if(i.fast)r.push("🍽 "+esc(i.fast));if(i.sample)r.push("🧪 Sample: "+esc(i.sample));if(i.tat)r.push("⏱ Report: "+esc(i.tat));return r.length?`<div class="inf">${r.map(x=>"<span>"+x+"</span>").join("")}</div>`:""}
 const selF=(l,p,v,opts)=>{const o=!v||opts.includes(v)?opts:[...opts,v];return `<div><label>${l}</label><select data-p="${p}" data-t="">${o.map(x=>`<option${x==v?" selected":""}>${esc(x)}</option>`).join("")}</select></div>`};
-const EDIT=["name","phone","wa","email","address","maps","camp","cashback","slots","freeTests","packages","tests","special","reviewLink","waMsg","hero","partners","why","upi"];
+const EDIT=["mode","name","phone","wa","email","address","maps","camp","cashback","slots","freeTests","packages","tests","special","reviewLink","waMsg","hero","partners","why","upi"];
 const $=s=>document.querySelector(s),R=n=>"₹"+n+"/-",esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])),
 ic={cart:'<circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M3 4h2.5l2.4 11h10.2L20 7H6.5"/>',home:'<path d="M3 11l9-8 9 8v10H3z"/>',tests:'<path d="M9 3h6M10 3v6l-5 9a2 2 0 002 3h10a2 2 0 002-3l-5-9V3"/>',reg:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>',contact:'<path d="M5 3h4l2 5-2.5 1.5a11 11 0 006 6L16 13l5 2v4a2 2 0 01-2 2A16 16 0 013 5a2 2 0 012-2z"/>'};
 let items={},pk=[],tk=[],sel=[],cur="home";
@@ -871,7 +872,21 @@ function render(){
  $("#cl").innerHTML=locBanner()+L("📅","Camp Date",m.date)+L("⏰","Camp Time",m.time)+L("📍","Venue",m.venue,mp)+L("🏥","Lab Address",C.address)+L("📞","Call Us",C.phone,"tel:"+C.phone)+L("💬","WhatsApp (Home Collection)","Say ‘Hi’ on "+C.phone,waLink())+L("✉️","Email",C.email,"mailto:"+C.email);
  $("#hc").href="tel:"+C.phone;$("#hw").href=waLink();
  $("#nav").innerHTML=[["home","Home"],["tests","Tests"],["cart","Cart"],["reg","Register"],["contact","Contact"]].map(t=>`<button data-t="${t[0]}" onclick="go('${t[0]}')"><svg viewBox="0 0 24 24">${ic[t[0]]}</svg>${t[1]}</button>`).join("");
- famSnap();famDraw();$("#cdh").innerHTML=cdBox();cdTick();badgeHtml();sync();go(cur,true);
+ famSnap();famDraw();$("#cdh").innerHTML=cdBox();cdTick();badgeHtml();sync();go(cur,true);applyMode();
+}
+
+/* ---------- normal / camp mode (staff login setting) ---------- */
+function applyMode(){
+ const camp=C.mode=="camp";document.body.classList.toggle("camp-mode",camp);document.body.classList.toggle("normal-mode",!camp);
+ document.title=camp?"METROLABS – Free Health Check-up Camp":"METROLABS – Health Tests & Home Collection";
+ if(camp)return;
+ const map=[["Free Health Check-up Camp","Health Tests & Home Collection"],["Camp Health Packages","Health Packages"],["Camp Packages & Tests","Packages & Tests"],["Camp Packages","Health Packages"],["camp-price packages","health packages"],["Camp-price packages","Health packages"],["Camp Details & Contact","Contact"],["Camp Details","Contact Us"],["Register for the Camp","Book Your Test"],["Your Health Check-up Camp","Your Health Check-up"],["camp offers","offers"],["about this camp","about your booking"],["Pay at camp","Pay at lab"],["pay at camp","pay at lab"],["at the camp desk","at the lab"],["at the camp","at the lab"],["camp desk","lab"],["PATHCHECK CAMP ","PATHCHECK "],["Camp Offer","Offer"],["Camp packages","Health packages"],["Camp Date","Date"],["Camp Time","Time"],["free test","test"]];
+ const walk=n=>{n.childNodes.forEach(c=>{if(c.nodeType==3){let t=c.nodeValue;map.forEach(m=>{t=t.split(m[0]).join(m[1])});if(t!==c.nodeValue)c.nodeValue=t}else if(c.nodeType==1&&!/SCRIPT|STYLE|TEXTAREA/.test(c.tagName)&&c.id!="adm")walk(c)})};
+ walk(document.body);
+ document.querySelectorAll(".bn2,.cdw").forEach(e=>e.style.display="none");
+ const eb=document.querySelector(".ht .eb");if(eb)eb.innerHTML="<i></i>Health Tests & Home Collection";
+ const hs=document.querySelector(".hs");if(hs)hs.textContent="Health packages, individual tests and free home collection, from a lab that treats every sample with care.";
+ const cl=document.querySelector("#cl");if(cl){cl.querySelectorAll(".ct").forEach(e=>{const b=e.querySelector("b");if(b&&/^(Date|Time|Venue)$/.test(b.textContent))e.style.display="none"})}
 }
 const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add("in")),{threshold:.1});document.querySelectorAll(".rv").forEach(e=>io.observe(e));
 function go(t,keep){cur=t;document.querySelectorAll(".tab").forEach(e=>e.classList.toggle("on",e.id==t));document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.t==t));$("#res").style.display="none";$("#q").value="";$("#main").style.display="";if(!keep)scrollTo({top:0,behavior:"smooth"});$("#bar").style.display=(t=="reg"||t=="admin"||t=="cart")?"none":""}
@@ -1117,7 +1132,7 @@ const ta=(l,p,v,t,r)=>`<div><label>${l}</label><textarea data-p="${p}" data-t="$
 function admDraw(){const d=D,cp=d.camp,cb=d.cashback;
  $("#adm").innerHTML=`<h2>Admin panel</h2>
  <div class="row"><button class="sub" style="margin:0" onclick="admSave()">Save changes</button><button class="sub" style="margin:0;background:#fff;color:var(--g1);border:1.5px solid var(--g1)" onclick="admRegs()">Pre-registered customers</button></div>
- <h3 class="ah">Online payment (UPI)</h3>${fld("UPI ID","upi.id",(d.upi||{}).id)}${fld("Payee name shown in UPI app","upi.name",(d.upi||{}).name)}<p class="note">Patients pay to this UPI ID. Change it here when you switch to your business account, then press Save changes.</p><h3 class="ah">Camp details</h3>${fld("Camp date (as shown to visitors)","camp.date",cp.date)}${fld("Camp time","camp.time",cp.time)}${fld("Venue / place","camp.venue",cp.venue)}${fld("Google Maps link (optional, https://…)","camp.map",cp.map)}${fld("Camp day for countdown (optional)","camp.iso",cp.iso,"date")}${fld("Camp start time for countdown (optional)","camp.at",cp.at,"time")}
+ <h3 class="ah">Website mode</h3><div><label>Front page mode</label><select data-p="mode" data-t=""><option value="normal"${d.mode!="camp"?" selected":""}>Normal website (no camp)</option><option value="camp"${d.mode=="camp"?" selected":""}>Camp mode</option></select></div><p class="note">Normal mode shows the general lab website with no camp wording. Camp mode shows camp details, free tests and countdown. Press Save changes to publish.</p><h3 class="ah">Online payment (UPI)</h3>${fld("UPI ID","upi.id",(d.upi||{}).id)}${fld("Payee name shown in UPI app","upi.name",(d.upi||{}).name)}<p class="note">Patients pay to this UPI ID. Change it here when you switch to your business account, then press Save changes.</p><h3 class="ah">Camp details</h3>${fld("Camp date (as shown to visitors)","camp.date",cp.date)}${fld("Camp time","camp.time",cp.time)}${fld("Venue / place","camp.venue",cp.venue)}${fld("Google Maps link (optional, https://…)","camp.map",cp.map)}${fld("Camp day for countdown (optional)","camp.iso",cp.iso,"date")}${fld("Camp start time for countdown (optional)","camp.at",cp.at,"time")}
  <h3 class="ah">Cashback</h3><div class="row">${fld("Amount ₹","cashback.amount",cb.amount,"num")}${fld("Minimum bill ₹","cashback.minBill",cb.minBill,"num")}</div>${fld("Valid till","cashback.validTill",cb.validTill)}
  <h3 class="ah">Premium Care order (home page)</h3>${premBlock(d)}<h3 class="ah">Packages</h3>${d.packages.map((p,i)=>`<div class="ab"><b>Package ${i+1}</b>${mv('packages',i,d.packages.length)}<button class="rm" onclick="admRm('packages',${i})">Remove</button>${fld("Name",`packages.${i}.name`,p.name)}<div class="row">${fld("No. of tests",`packages.${i}.tests`,p.tests,"num")}${fld("Price ₹",`packages.${i}.price`,p.price,"num")}${fld("MRP ₹",`packages.${i}.mrp`,p.mrp,"num")}</div>${fld("Tag (e.g. MOST POPULAR)",`packages.${i}.tag`,p.tag||"")}<div class="row">${selF("Fasting",`packages.${i}.fast`,infoObj({...p,kind:"Package"}).fast,FASTO)}${selF("Sample type",`packages.${i}.sample`,infoObj({...p,kind:"Package"}).sample,SAMPO)}</div><label class="ck"><input type="checkbox" data-p="packages.${i}.premium" data-t="chk" ${isPrem(p)?"checked":""}> Show in Premium Care section (home page)</label><label class="ck"><input type="checkbox" data-p="packages.${i}.special" data-t="chk" ${p.special?"checked":""}> Also show PSA / CA-125 add-on in its test list</label>${ta("Tests included (one per line)",`packages.${i}.list`,(p.list||[]).join("\n"),"lines",6)}</div>`).join("")}<button class="ad" onclick="admAdd('packages')">+ Add package</button>
  <h3 class="ah">Individual tests (camp offers)</h3>${d.tests.map((p,i)=>`<div class="ab"><b>Test ${i+1}</b>${mv('tests',i,d.tests.length)}<button class="rm" onclick="admRm('tests',${i})">Remove</button>${fld("Name",`tests.${i}.name`,p.name)}<div class="row">${fld("Price ₹",`tests.${i}.price`,p.price,"num")}${fld("MRP ₹ (optional)",`tests.${i}.mrp`,p.mrp||"","num")}</div>${fld("Short description",`tests.${i}.desc`,p.desc||"")}<div class="row">${selF("Fasting",`tests.${i}.fast`,infoObj({...p,kind:"Test"}).fast,FASTO)}${selF("Sample type",`tests.${i}.sample`,infoObj({...p,kind:"Test"}).sample,SAMPO)}</div></div>`).join("")}<button class="ad" onclick="admAdd('tests')">+ Add test</button>
