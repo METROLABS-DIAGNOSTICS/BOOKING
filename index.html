@@ -676,7 +676,7 @@ input.warn,select.warn,textarea.warn{border-color:#d99a00!important;background:#
 #rps .rl:after{content:"";position:absolute;inset:0;background:var(--g);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--out)}#rps .rl.on:after{transform:scaleX(1)}
 @media(max-width:400px){#rps{padding:10px 12px}#rps .rs small{display:none}#rps .rl{margin:0 6px}}
 </style>
-<style>body.normal-mode .cdw,body.normal-mode .bn2,body.normal-mode .dets .ct:nth-child(-n+3),body.normal-mode #cl .ct:nth-child(-n+3){display:none!important}</style></head>
+<style>body:not(.camp-mode) .cdw,body:not(.camp-mode) #campx,body:not(.camp-mode) #cdh,body.normal-mode .bn2,body.normal-mode .dets .ct:nth-child(-n+3),body.normal-mode #cl .ct:nth-child(-n+3){display:none!important}</style></head>
 <body class="lock">
 <div id="gbg"></div><canvas id="gl" aria-hidden="true"></canvas><div id="vig"></div><div id="grain"></div>
 <div id="pre"><div class="pi"><img class="plogo" src="logo.webp" alt="METROLABS Healthcare Diagnostics"><div class="pb"><i id="pf"></i></div><small>Preparing the lab</small></div></div>
@@ -881,7 +881,7 @@ function render(){
 function maintOn(){return C.maintenance&&C.maintenance.on=="on"}
 function applyMode(){
  const camp=C.mode=="camp";
- const cx=$("#campx");if(cx){const ap=(C.camp.apartment||"").trim(),till=(C.camp.offerTill||"").trim();cx.style.display=camp&&ap?"block":"none";cx.textContent=camp&&ap?("Exclusive for "+ap+" residents"+(till?" • Offer valid till "+till:"")):""}
+ const cdh=$("#cdh");if(cdh&&!camp)cdh.innerHTML="";const cx=$("#campx");if(cx){const ap=(C.camp.apartment||"").trim(),till=(C.camp.offerTill||"").trim();cx.style.display=camp&&ap?"block":"none";cx.textContent=camp&&ap?("Exclusive for "+ap+" residents"+(till?" • Offer valid till "+till:"")):""}
  const mt=$("#maint");if(mt){mt.style.display=maintOn()?"block":"none";$("#maintmsg").textContent=(C.maintenance.message||"Online booking is temporarily under maintenance. Please call or WhatsApp us to book.");$("#maintcall").href="tel:"+C.phone;$("#maintwa").href=waLink()}
  const rb=$("#regbtn");if(rb){rb.disabled=maintOn();rb.textContent=maintOn()?"Booking under maintenance":regLabel()}
  document.querySelectorAll("#xhome .sub").forEach(b=>{if(/Book collection|Booking under maintenance/.test(b.textContent)){b.disabled=maintOn();b.textContent=maintOn()?"Booking under maintenance":"Book collection"}});document.body.classList.toggle("camp-mode",camp);document.body.classList.toggle("normal-mode",!camp);
@@ -1020,7 +1020,7 @@ function campAt(){const m=C.camp||{};if(!/^\d{4}-\d{2}-\d{2}$/.test(m.iso||""))r
 function campEnd(){const a=campAt(),m=C.camp||{};if(!a)return null;if(!/^\d{1,2}:\d{2}$/.test(m.finish||"")){const e=new Date(a);e.setHours(23,59,59,999);return e}const h=m.finish.split(":").map(Number),e=new Date(a);e.setHours(h[0],h[1],0,0);if(e<=a)e.setDate(e.getDate()+1);return e}
 function cdGrid(){return '<div class="cdg"><div><i data-u="d">--</i><small>Days</small></div><div><i data-u="h">--</i><small>Hours</small></div><div><i data-u="m">--</i><small>Mins</small></div><div><i data-u="s">--</i><small>Secs</small></div></div>'}
 function cdBox(){if(C.mode!="camp"||!campAt())return"";return '<div class="cdw" data-cd></div>'}
-function cdTick(){const a=campAt(),e=campEnd(),ws=document.querySelectorAll("[data-cd]");if(!a||!ws.length||C.mode!="camp")return;const now=new Date(),st=now<a?"before":(e&&now>=e?"ended":"live"),target=st=="before"?a:e;ws.forEach(w=>{if(w.dataset.st!==st){w.dataset.st=st;w.className="cdw"+(st=="live"?" live":st=="ended"?" ended":"");w.innerHTML=st=="before"?("<b>Camp starts in</b>"+cdGrid()):st=="live"?("<b>Camp has started</b>"+(e?"<div class=\"cdsub\">Ends in</div>"+cdGrid():"")):"<b>Camp ended</b>"}if(!target||st=="ended")return;const d=target-now,sec=Math.max(0,Math.floor(d/1000)),v={d:Math.floor(sec/86400),h:Math.floor(sec%86400/3600),m:Math.floor(sec%3600/60),s:sec%60};w.querySelectorAll("[data-u]").forEach(el=>{const x=v[el.dataset.u],z=el.dataset.u=="d"?String(x):String(x).padStart(2,"0");if(el.firstChild.nodeValue!==z)el.firstChild.nodeValue=z})})}
+function cdTick(){const a=campAt(),e=campEnd(),ws=document.querySelectorAll("[data-cd]");if(C.mode!="camp"){ws.forEach(w=>w.remove());return}if(!a||!ws.length)return;const now=new Date(),st=now<a?"before":(e&&now>=e?"ended":"live"),target=st=="before"?a:e;ws.forEach(w=>{if(w.dataset.st!==st){w.dataset.st=st;w.className="cdw"+(st=="live"?" live":st=="ended"?" ended":"");w.innerHTML=st=="before"?("<b>Camp starts in</b>"+cdGrid()):st=="live"?("<b>Camp has started</b>"+(e?"<div class=\"cdsub\">Ends in</div>"+cdGrid():"")):"<b>Camp ended</b>"}if(!target||st=="ended")return;const d=target-now,sec=Math.max(0,Math.floor(d/1000)),v={d:Math.floor(sec/86400),h:Math.floor(sec%86400/3600),m:Math.floor(sec%3600/60),s:sec%60};w.querySelectorAll("[data-u]").forEach(el=>{const x=v[el.dataset.u],z=el.dataset.u=="d"?String(x):String(x).padStart(2,"0");if(el.firstChild.nodeValue!==z)el.firstChild.nodeValue=z})})}
 setInterval(cdTick,1000);
 window.cd=function(){return cdBox()};
 
