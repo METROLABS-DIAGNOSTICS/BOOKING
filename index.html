@@ -440,11 +440,11 @@ html,body{max-width:100%;overflow-x:hidden}img{max-width:100%}
 .card .bk{margin-top:0}
 #pc .card .inf{color:#fbe9de}
 .bkb{display:block;background:none;border:0;color:var(--g1,#019325);font:600 14px Poppins,sans-serif;padding:4px 0 12px;margin:0}
-.cdw{margin:0 0 14px;padding:14px;border-radius:14px;background:linear-gradient(135deg,#0b7d2a,#019325);color:#fff;text-align:center;font-size:13px}
-.cdw.live{padding:18px}.cdw b{font-size:19px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}.cdw .cdsub{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:.92;margin-top:6px}
-.cdg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
-.cdg div{background:rgba(255,255,255,.17);border-radius:10px;padding:9px 0}
-.cdg i{display:block;font:700 24px/1 Poppins,sans-serif;font-style:normal;font-variant-numeric:tabular-nums}
+.cdw{margin:0 0 12px;padding:11px 12px;border-radius:12px;background:linear-gradient(135deg,#0b7d2a,#019325);color:#fff;text-align:center;font-size:12.5px}
+.cdw.live,.cdw.ended{padding:12px}.cdw.ended{background:linear-gradient(135deg,#475569,#334155)}.cdw b{display:block;font-size:clamp(13px,3.8vw,16px);line-height:1.35;font-weight:800;letter-spacing:.06em;text-transform:uppercase}.cdw .cdsub{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;opacity:.92;margin-top:4px}
+.cdg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+.cdg div{background:rgba(255,255,255,.17);border-radius:9px;padding:7px 0}
+.cdg i{display:block;font:700 clamp(17px,5vw,21px)/1 Poppins,sans-serif;font-style:normal;font-variant-numeric:tabular-nums}
 .cdg small{font-size:10px;letter-spacing:.1em;text-transform:uppercase;opacity:.9}
 #bdw{text-align:center}
 .nbh{margin-bottom:14px}
@@ -478,7 +478,7 @@ html,body{max-width:100%;overflow-x:hidden}img{max-width:100%}
  .stb button{font-size:11px;padding:9px 2px}
  .nbh b{font-size:19px}
 }
-@media(max-width:360px){.cdg i{font-size:20px}}
+@media(max-width:480px){.cdw{padding:10px}.cdw b{font-size:13.5px;letter-spacing:.05em}.cdg i{font-size:18px}.cdg small{font-size:9px}}
 
 
 /* ===== v6 : smoothness + modal ===== */
@@ -1017,10 +1017,10 @@ const tkGet=()=>{try{return JSON.parse(localStorage.getItem("ml_tk")||"null")}ca
 
 /* ---- live countdown (days, hours, minutes, seconds) ---- */
 function campAt(){const m=C.camp||{};if(!/^\d{4}-\d{2}-\d{2}$/.test(m.iso||""))return null;const t=/^\d{1,2}:\d{2}$/.test(m.at||"")?m.at:"07:00",d=m.iso.split("-").map(Number),h=t.split(":").map(Number);return new Date(d[0],d[1]-1,d[2],h[0],h[1],0)}
-function campEnd(){const a=campAt(),m=C.camp||{};if(!a||!/^\d{1,2}:\d{2}$/.test(m.finish||""))return null;const h=m.finish.split(":").map(Number),e=new Date(a);e.setHours(h[0],h[1],0,0);if(e<=a)e.setDate(e.getDate()+1);return e}
+function campEnd(){const a=campAt(),m=C.camp||{};if(!a)return null;if(!/^\d{1,2}:\d{2}$/.test(m.finish||"")){const e=new Date(a);e.setHours(23,59,59,999);return e}const h=m.finish.split(":").map(Number),e=new Date(a);e.setHours(h[0],h[1],0,0);if(e<=a)e.setDate(e.getDate()+1);return e}
 function cdGrid(){return '<div class="cdg"><div><i data-u="d">--</i><small>Days</small></div><div><i data-u="h">--</i><small>Hours</small></div><div><i data-u="m">--</i><small>Mins</small></div><div><i data-u="s">--</i><small>Secs</small></div></div>'}
 function cdBox(){if(C.mode!="camp"||!campAt())return"";return '<div class="cdw" data-cd></div>'}
-function cdTick(){const a=campAt(),e=campEnd(),ws=document.querySelectorAll("[data-cd]");if(!a||!ws.length||C.mode!="camp")return;const now=new Date(),st=now<a?"before":(e&&now>=e?"ended":"live"),target=st=="before"?a:e;ws.forEach(w=>{if(w.dataset.st!==st){w.dataset.st=st;w.className="cdw"+(st=="live"?" live":"");w.innerHTML=st=="before"?("<b>Camp starts in</b>"+cdGrid()):st=="live"?("<b>Camp has started</b>"+(e?"<div class=\"cdsub\">Ends in</div>"+cdGrid():"")):"<b>Camp ended</b>"}if(!target||st=="ended")return;const d=target-now,sec=Math.max(0,Math.floor(d/1000)),v={d:Math.floor(sec/86400),h:Math.floor(sec%86400/3600),m:Math.floor(sec%3600/60),s:sec%60};w.querySelectorAll("[data-u]").forEach(el=>{const x=v[el.dataset.u],z=el.dataset.u=="d"?String(x):String(x).padStart(2,"0");if(el.firstChild.nodeValue!==z)el.firstChild.nodeValue=z})})}
+function cdTick(){const a=campAt(),e=campEnd(),ws=document.querySelectorAll("[data-cd]");if(!a||!ws.length||C.mode!="camp")return;const now=new Date(),st=now<a?"before":(e&&now>=e?"ended":"live"),target=st=="before"?a:e;ws.forEach(w=>{if(w.dataset.st!==st){w.dataset.st=st;w.className="cdw"+(st=="live"?" live":st=="ended"?" ended":"");w.innerHTML=st=="before"?("<b>Camp starts in</b>"+cdGrid()):st=="live"?("<b>Camp has started</b>"+(e?"<div class=\"cdsub\">Ends in</div>"+cdGrid():"")):"<b>Camp ended</b>"}if(!target||st=="ended")return;const d=target-now,sec=Math.max(0,Math.floor(d/1000)),v={d:Math.floor(sec/86400),h:Math.floor(sec%86400/3600),m:Math.floor(sec%3600/60),s:sec%60};w.querySelectorAll("[data-u]").forEach(el=>{const x=v[el.dataset.u],z=el.dataset.u=="d"?String(x):String(x).padStart(2,"0");if(el.firstChild.nodeValue!==z)el.firstChild.nodeValue=z})})}
 setInterval(cdTick,1000);
 window.cd=function(){return cdBox()};
 
